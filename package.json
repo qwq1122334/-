@@ -1,0 +1,16 @@
+{
+  "name": "社区智慧养老",
+  "version": "1.0.0",
+  "description": "社区智慧养老微信小程序",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "微信小程序",
+    "智慧养老",
+    "社区服务"
+  ],
+  "author": "",
+  "license": "ISC"
+}

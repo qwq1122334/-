@@ -1,0 +1,144 @@
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 30rpx;
+}
+
+.dark-mode {
+  background: #1a1a1a;
+}
+
+.page-header {
+  margin-bottom: 50rpx;
+  text-align: center;
+}
+
+.page-title {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.dark-mode .page-title {
+  color: #fff;
+}
+
+.page-subtitle {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.dark-mode .page-subtitle {
+  color: #888;
+}
+
+.hobbies-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.hobby-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.hobby-card:active {
+  transform: scale(0.98);
+}
+
+.dark-mode .hobby-card {
+  background: #2d2d2d;
+}
+
+.hobby-icon {
+  width: 120rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 30rpx;
+}
+
+.icon-emoji {
+  font-size: 60rpx;
+}
+
+.hobby-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.hobby-name {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.dark-mode .hobby-name {
+  color: #fff;
+}
+
+.hobby-desc {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.dark-mode .hobby-desc {
+  color: #ccc;
+}
+
+.hobby-arrow {
+  font-size: 48rpx;
+  color: #999;
+  margin-left: 20rpx;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 字体大小设置 */
+.font-size-default .hobby-name {
+  font-size: 34rpx;
+}
+
+.font-size-large .hobby-name {
+  font-size: 38rpx;
+}
+
+.font-size-extra-large .hobby-name {
+  font-size: 42rpx;
+}
+
+.font-size-default .hobby-desc {
+  font-size: 26rpx;
+}
+
+.font-size-large .hobby-desc {
+  font-size: 30rpx;
+}
+
+.font-size-extra-large .hobby-desc {
+  font-size: 34rpx;
+}
+

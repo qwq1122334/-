@@ -1,0 +1,144 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 30rpx;
+}
+
+.dark-mode {
+  background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 80rpx;
+}
+
+.app-title {
+  display: block;
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 20rpx;
+}
+
+.app-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.login-content {
+  width: 100%;
+  max-width: 600rpx;
+}
+
+.form-container {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 30rpx;
+  padding: 60rpx 40rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode .form-container {
+  background: rgba(45, 45, 45, 0.95);
+}
+
+.form-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 50rpx;
+}
+
+.dark-mode .form-title {
+  color: #fff;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.dark-mode .form-label {
+  color: #fff;
+}
+
+.form-input {
+  width: 100%;
+  height: 90rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 15rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+  background: #f9f9f9;
+  box-sizing: border-box;
+}
+
+.dark-mode .form-input {
+  background: #3d3d3d;
+  border-color: #555;
+  color: #fff;
+}
+
+.submit-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 50rpx;
+  padding: 30rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-top: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.submit-btn::after {
+  border: none;
+}
+
+.switch-mode {
+  text-align: center;
+  margin-top: 30rpx;
+}
+
+.switch-text {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.dark-mode .switch-text {
+  color: #999;
+}
+
+.switch-link {
+  font-size: 26rpx;
+  color: #667eea;
+  margin-left: 10rpx;
+  text-decoration: underline;
+}
+
+/* 字体大小设置 */
+.font-size-default .form-title {
+  font-size: 48rpx;
+}
+
+.font-size-large .form-title {
+  font-size: 52rpx;
+}
+
+.font-size-extra-large .form-title {
+  font-size: 56rpx;
+}
+

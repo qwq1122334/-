@@ -1,0 +1,33 @@
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#667eea",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/notices/notices",
+        "text": "社区通知",
+        "iconPath": "images/tabbar/notice.png",
+        "selectedIconPath": "images/tabbar/notice-active.png"
+      },
+      {
+        "pagePath": "pages/health/health",
+        "text": "健康记录",
+        "iconPath": "images/tabbar/health.png",
+        "selectedIconPath": "images/tabbar/health-active.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "个人设置",
+        "iconPath": "images/tabbar/settings.png",
+        "selectedIconPath": "images/tabbar/settings-active.png"
+      }
+    ]
+  },
+

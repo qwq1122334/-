@@ -1,0 +1,230 @@
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 30rpx;
+}
+
+.dark-mode {
+  background: #1a1a1a;
+}
+
+.page-header {
+  margin-bottom: 40rpx;
+}
+
+.page-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.dark-mode .page-title {
+  color: #fff;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+}
+
+.setting-section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.dark-mode .setting-section {
+  background: #2d2d2d;
+}
+
+.section-header {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.dark-mode .section-title {
+  color: #fff;
+}
+
+/* 字体大小选项 */
+.font-size-options {
+  display: flex;
+  gap: 20rpx;
+}
+
+.option-item {
+  flex: 1;
+  padding: 30rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 15rpx;
+  text-align: center;
+  background: #f9f9f9;
+  transition: all 0.3s;
+}
+
+.dark-mode .option-item {
+  background: #3d3d3d;
+  border-color: #555;
+}
+
+.option-item.active {
+  border-color: #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.option-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.dark-mode .option-label {
+  color: #fff;
+}
+
+.option-item.active .option-label {
+  color: #fff;
+}
+
+/* 设置项 */
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.setting-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.setting-label {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.dark-mode .setting-label {
+  color: #fff;
+}
+
+.setting-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.dark-mode .setting-desc {
+  color: #888;
+}
+
+/* 关于部分 */
+.about-section {
+  text-align: center;
+  padding: 20rpx 0;
+}
+
+.app-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.dark-mode .app-name {
+  color: #fff;
+}
+
+.app-version {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.dark-mode .app-version {
+  color: #888;
+}
+
+.app-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.dark-mode .app-desc {
+  color: #aaa;
+}
+
+/* 字体大小设置 */
+.font-size-default .page-title {
+  font-size: 48rpx;
+}
+
+.font-size-large .page-title {
+  font-size: 52rpx;
+}
+
+.font-size-extra-large .page-title {
+  font-size: 56rpx;
+}
+
+.font-size-default .section-title {
+  font-size: 32rpx;
+}
+
+.font-size-large .section-title {
+  font-size: 36rpx;
+}
+
+.font-size-extra-large .section-title {
+  font-size: 40rpx;
+}
+
+.font-size-default .setting-label {
+  font-size: 30rpx;
+}
+
+.font-size-large .setting-label {
+  font-size: 34rpx;
+}
+
+.font-size-extra-large .setting-label {
+  font-size: 38rpx;
+}
+
+/* 链接项样式 */
+.link-item {
+  padding: 30rpx 0;
+  border-bottom: 1rpx solid #eee;
+  cursor: pointer;
+}
+
+.dark-mode .link-item {
+  border-bottom-color: #444;
+}
+
+.link-item:last-child {
+  border-bottom: none;
+}
+
+.link-item:active {
+  opacity: 0.7;
+}
+
+.setting-arrow {
+  font-size: 40rpx;
+  color: #999;
+  margin-left: 20rpx;
+}
+

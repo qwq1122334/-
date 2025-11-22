@@ -1,0 +1,26 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">兴趣小组</text>
+    <text class="page-subtitle {{fontSizeClass}}">找到志同道合的朋友</text>
+  </view>
+
+  <view class="hobbies-grid">
+    <view class="hobby-card" wx:for="{{hobbies}}" wx:key="name" 
+          data-url="{{item.url}}" 
+          bindtap="goToHobbyPage">
+      <view class="hobby-icon">
+        <text class="icon-emoji">{{item.iconText || '🎨'}}</text>
+      </view>
+      <view class="hobby-info">
+        <text class="hobby-name {{fontSizeClass}}">{{item.name}}</text>
+        <text class="hobby-desc {{fontSizeClass}}">{{item.description}}</text>
+      </view>
+      <view class="hobby-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{hobbies.length === 0}}">
+    <text class="empty-text {{fontSizeClass}}">暂无兴趣小组</text>
+  </view>
+</view>
+

@@ -1,0 +1,18 @@
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+  @for (hobby of hobbies(); track hobby.name) {
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg text-center p-8 flex flex-col items-center">
+      <div class="text-6xl mb-4">{{ hobby.icon }}</div>
+      <h3 class="text-3xl font-bold mb-2 text-primary">{{ hobby.name }}</h3>
+      <p class="text-lg flex-grow text-gray-600 dark:text-gray-400">{{ hobby.description }}</p>
+      <button (click)="selectHobby(hobby)" class="mt-6 bg-primary text-primary-content font-bold py-3 px-8 rounded-xl text-xl hover:bg-primary-focus transition-transform active:scale-95 min-h-[60px]">
+        {{ selectedHobby()?.name === hobby.name ? '隐藏信息' : '显示信息' }}
+      </button>
+      @if (selectedHobby()?.name === hobby.name) {
+        <div class="mt-4 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg text-left w-full">
+          <h4 class="font-bold text-xl">如何加入：</h4>
+          <p class="text-lg mt-1">{{ hobby.contactInfo }}</p>
+        </div>
+      }
+    </div>
+  }
+</div>

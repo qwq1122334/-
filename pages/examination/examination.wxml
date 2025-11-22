@@ -1,0 +1,81 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">体检预约</text>
+    <button class="add-btn" bindtap="showAddForm">+ 新建预约</button>
+  </view>
+
+  <!-- 预约列表 -->
+  <view class="appointments-list">
+    <view class="appointment-item" wx:for="{{appointments}}" wx:key="id">
+      <view class="appointment-info">
+        <view class="appointment-header">
+          <text class="appointment-project {{fontSizeClass}}">{{item.project}}</text>
+          <text class="appointment-status {{item.status}}">{{item.status === 'pending' ? '待检查' : item.status === 'completed' ? '已完成' : '已取消'}}</text>
+        </view>
+        <view class="appointment-time">
+          <text class="time-text {{fontSizeClass}}">{{item.date}} {{item.time}}</text>
+        </view>
+        <view class="appointment-notes" wx:if="{{item.notes}}">
+          <text class="notes-text {{fontSizeClass}}">{{item.notes}}</text>
+        </view>
+      </view>
+      <text class="delete-btn" data-id="{{item.id}}" bindtap="deleteAppointment">删除</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{appointments.length === 0}}">
+    <text class="empty-text {{fontSizeClass}}">暂无预约记录，点击上方按钮添加</text>
+  </view>
+
+  <!-- 添加表单 -->
+  <view class="form-modal" wx:if="{{showAddForm}}" bindtap="closeForm">
+    <view class="form-content" catchtap="">
+      <view class="form-header">
+        <text class="form-title {{fontSizeClass}}">新建预约</text>
+        <text class="form-close" bindtap="closeForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">体检项目</text>
+          <picker mode="selector" range="{{projectOptions}}" bindchange="handleProjectChange">
+            <view class="picker-view">
+              <text wx:if="{{formData.project}}">{{formData.project}}</text>
+              <text wx:else class="placeholder">请选择体检项目</text>
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">预约日期</text>
+          <picker mode="date" value="{{formData.date}}" bindchange="handleDateChange">
+            <view class="picker-view">
+              <text wx:if="{{formData.date}}">{{formData.date}}</text>
+              <text wx:else class="placeholder">请选择日期</text>
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">预约时间</text>
+          <picker mode="time" value="{{formData.time}}" bindchange="handleTimeChange">
+            <view class="picker-view">
+              <text wx:if="{{formData.time}}">{{formData.time}}</text>
+              <text wx:else class="placeholder">请选择时间</text>
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">备注</text>
+          <textarea class="form-textarea" placeholder="请输入备注信息（可选）" 
+                    value="{{formData.notes}}" 
+                    data-field="notes" 
+                    bindinput="handleInput"
+                    maxlength="200"/>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-btn cancel" bindtap="closeForm">取消</button>
+        <button class="form-btn submit" bindtap="saveAppointment">保存</button>
+      </view>
+    </view>
+  </view>
+</view>
+

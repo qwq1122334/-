@@ -1,0 +1,78 @@
+<view class="container {{darkModeClass}}">
+  <view class="header">
+    <text class="title {{fontSizeClass}}">社区智慧养老</text>
+    <text class="subtitle {{fontSizeClass}}">让生活更美好</text>
+  </view>
+
+  <!-- 天气信息 -->
+  <view class="weather-section">
+    <view class="weather-info">
+      <text class="weather-temp {{fontSizeClass}}">{{weather.temperature}}°C</text>
+      <view class="weather-details">
+        <text class="weather-condition {{fontSizeClass}}">{{weather.condition}}</text>
+        <text class="weather-air {{fontSizeClass}}">空气质量：{{weather.airQuality}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 公告栏 -->
+  <view class="announcement-section" wx:if="{{announcements.length > 0}}">
+    <text class="announcement-label {{fontSizeClass}}">📢</text>
+    <swiper class="announcement-swiper" autoplay="{{announcements.length > 1}}" interval="3000" circular>
+      <swiper-item wx:for="{{announcements}}" wx:key="id">
+        <text class="announcement-text {{fontSizeClass}}">{{item.content}}</text>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 健康异常提醒 -->
+  <view class="alert-section" wx:if="{{healthAlerts.length > 0}}">
+    <view class="alert-item" wx:for="{{healthAlerts}}" wx:key="index">
+      <text class="alert-icon">⚠️</text>
+      <text class="alert-text {{fontSizeClass}}">{{item.message}}</text>
+    </view>
+  </view>
+
+  <!-- 提醒 -->
+  <view class="reminder {{showReminder ? 'show' : ''}}" wx:if="{{showReminder}}">
+    <view class="reminder-content">
+      <text class="reminder-text {{fontSizeClass}}">提醒：记得记录今天的健康数据哦</text>
+      <text class="reminder-close" bindtap="closeReminder">×</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <text class="section-title {{fontSizeClass}}">快捷功能</text>
+    <view class="quick-grid">
+      <view class="quick-item" wx:for="{{quickActions}}" wx:key="action"
+            data-action="{{item.action}}" bindtap="handleQuickAction">
+        <text class="quick-icon">{{item.icon}}</text>
+        <text class="quick-title {{fontSizeClass}}">{{item.title}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 紧急呼叫按钮 -->
+  <view class="emergency-section">
+    <button class="emergency-btn" bindtap="showEmergencyContacts">
+      🆘 紧急呼叫
+    </button>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-grid">
+    <view class="menu-item" wx:for="{{menuItems}}" wx:key="title" 
+          data-url="{{item.url}}" bindtap="navigateToPage">
+      <view class="menu-icon">
+        <text class="icon-text">{{item.iconText || '📋'}}</text>
+      </view>
+      <view class="menu-info">
+        <text class="menu-title {{fontSizeClass}}">{{item.title}}</text>
+        <text class="menu-subtitle {{fontSizeClass}}">{{item.subtitle}}</text>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+</view>
+

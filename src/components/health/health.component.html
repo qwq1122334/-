@@ -1,0 +1,149 @@
+<div class="space-y-8">
+  <!-- Add Record Section -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-bold mb-6 text-center">新增记录</h2>
+    @if (formType() === null) {
+      <div class="flex flex-col sm:flex-row gap-6">
+        <button (click)="setFormType('bp')" class="flex-1 bg-primary text-white font-bold py-4 px-6 rounded-xl text-2xl hover:bg-primary-focus transition-transform active:scale-95 min-h-[80px]">记录血压</button>
+        <button (click)="setFormType('bs')" class="flex-1 bg-primary text-white font-bold py-4 px-6 rounded-xl text-2xl hover:bg-primary-focus transition-transform active:scale-95 min-h-[80px]">记录血糖</button>
+      </div>
+    }
+
+    <!-- Blood Pressure Form -->
+    @if (formType() === 'bp') {
+      <form [formGroup]="bpForm" (ngSubmit)="saveBloodPressure()" class="space-y-6">
+        <h3 class="text-2xl font-semibold">血压</h3>
+        <div>
+          <label for="systolic" class="block text-xl font-medium text-gray-700 dark:text-gray-300">收缩压 (高压)</label>
+          <input id="systolic" type="number" formControlName="systolic" class="mt-2 block w-full text-2xl p-4 border-2 border-gray-300 dark:bg-gray-700 dark:border-gray-600 rounded-xl">
+        </div>
+        <div>
+          <label for="diastolic" class="block text-xl font-medium text-gray-700 dark:text-gray-300">舒张压 (低压)</label>
+          <input id="diastolic" type="number" formControlName="diastolic" class="mt-2 block w-full text-2xl p-4 border-2 border-gray-300 dark:bg-gray-700 dark:border-gray-600 rounded-xl">
+        </div>
+        <div class="flex gap-4">
+          <button type="submit" [disabled]="bpForm.invalid" class="flex-1 bg-primary text-primary-content font-bold py-4 px-6 rounded-xl text-2xl min-h-[70px] disabled:bg-gray-400 disabled:cursor-not-allowed">保存</button>
+          <button type="button" (click)="setFormType(null)" class="flex-1 bg-gray-500 text-white font-bold py-4 px-6 rounded-xl text-2xl min-h-[70px]">取消</button>
+        </div>
+      </form>
+    }
+
+    <!-- Blood Sugar Form -->
+    @if (formType() === 'bs') {
+      <form [formGroup]="bsForm" (ngSubmit)="saveBloodSugar()" class="space-y-6">
+        <h3 class="text-2xl font-semibold">血糖</h3>
+        <div>
+          <label for="sugarLevel" class="block text-xl font-medium text-gray-700 dark:text-gray-300">血糖值 (mg/dL)</label>
+          <input id="sugarLevel" type="number" formControlName="sugarLevel" class="mt-2 block w-full text-2xl p-4 border-2 border-gray-300 dark:bg-gray-700 dark:border-gray-600 rounded-xl">
+        </div>
+        <div class="flex gap-6 items-center">
+          <label class="flex items-center text-xl">
+            <input type="radio" formControlName="sugarType" value="fasting" class="h-6 w-6">
+            <span class="ml-3">空腹</span>
+          </label>
+          <label class="flex items-center text-xl">
+            <input type="radio" formControlName="sugarType" value="post_meal" class="h-6 w-6">
+            <span class="ml-3">餐后</span>
+          </label>
+        </div>
+        <div class="flex gap-4">
+          <button type="submit" [disabled]="bsForm.invalid" class="flex-1 bg-primary text-primary-content font-bold py-4 px-6 rounded-xl text-2xl min-h-[70px] disabled:bg-gray-400 disabled:cursor-not-allowed">保存</button>
+          <button type="button" (click)="setFormType(null)" class="flex-1 bg-gray-500 text-white font-bold py-4 px-6 rounded-xl text-2xl min-h-[70px]">取消</button>
+        </div>
+      </form>
+    }
+  </div>
+
+  <!-- Recent Records Chart -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-bold mb-6 text-center">最近7条记录</h2>
+    @if (last7Records().length > 0) {
+      <div class="h-64 flex items-end justify-around gap-2 p-4 border-b-4 border-gray-300 dark:border-gray-600">
+        @for(record of last7Records(); track record.id) {
+          <div class="flex flex-col items-center w-12 group relative">
+            @if (record.type === 'blood_pressure') {
+              <div class="w-full flex items-end justify-center gap-1 h-full">
+                <div class="w-1/2 bg-blue-500 rounded-t-md" [style.height]="getBarHeight(record.systolic)"></div>
+                <div class="w-1/2 bg-blue-300 rounded-t-md" [style.height]="getBarHeight(record.diastolic)"></div>
+              </div>
+            } @else {
+              <div class="w-1/2 bg-purple-500 rounded-t-md" [style.height]="getBarHeight(record.sugarLevel)"></div>
+            }
+            <div class="absolute -bottom-6 text-xs text-center">{{ record.timestamp | date:'M/d' }}</div>
+            <div class="hidden group-hover:block absolute bottom-full mb-2 w-max bg-gray-800 text-white text-xs rounded py-1 px-2 z-10">
+              @if (record.type === 'blood_pressure') {
+                <span>血压: {{record.systolic}}/{{record.diastolic}}</span>
+              } @else {
+                <span>血糖: {{record.sugarLevel}}</span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <p class="text-center text-xl text-gray-600 dark:text-gray-400 py-10">暂无记录，请在上方添加一条吧！</p>
+    }
+  </div>
+
+  <!-- All Records List -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-bold mb-6 text-center">所有记录</h2>
+    <div class="space-y-4">
+      @for (record of records().slice().reverse(); track record.id) {
+        <div class="flex items-center justify-between p-4 rounded-lg bg-gray-50 dark:bg-gray-700">
+          <div>
+            <p class="text-xl font-semibold">
+              @if (record.type === 'blood_pressure') {
+                <span class="text-blue-600 dark:text-blue-400">血压: {{record.systolic}} / {{record.diastolic}}</span>
+              } @else {
+                <span class="text-purple-600 dark:text-purple-400">血糖: {{record.sugarLevel}} mg/dL ({{record.sugarType === 'fasting' ? '空腹' : '餐后'}})</span>
+              }
+            </p>
+            <p class="text-gray-600 dark:text-gray-400">{{ record.timestamp | date:'y年M月d日 h:mm a' }}</p>
+          </div>
+          <button (click)="deleteRecord(record.id)" class="text-red-500 hover:text-red-700 p-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+          </button>
+        </div>
+      } @empty {
+        <p class="text-center text-xl text-gray-600 dark:text-gray-400">没有可显示的记录。</p>
+      }
+    </div>
+  </div>
+
+  <!-- Data Transfer Section -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-bold mb-6 text-center">与家人分享数据</h2>
+    <p class="text-center text-lg mb-6 text-gray-600 dark:text-gray-400">您可以复制您的数据码发送给家人，或粘贴他们发送给您的数据码。此过程不使用互联网。 <strong class="text-red-500">数据仅存储在本地，卸载应用或清除浏览器数据将会丢失。</strong></p>
+    
+    @if (dataTransferMode() === 'idle') {
+      <div class="flex flex-col sm:flex-row gap-6">
+        <button (click)="setExportMode()" class="flex-1 bg-green-600 text-white font-bold py-4 px-6 rounded-xl text-2xl hover:bg-green-700 transition-transform active:scale-95 min-h-[80px]">导出我的数据</button>
+        <button (click)="dataTransferMode.set('import')" class="flex-1 bg-yellow-500 text-white font-bold py-4 px-6 rounded-xl text-2xl hover:bg-yellow-600 transition-transform active:scale-95 min-h-[80px]">导入数据</button>
+      </div>
+    }
+
+    @if (dataTransferMode() === 'export') {
+      <div class="space-y-4">
+        <h3 class="text-2xl font-semibold">复制此代码：</h3>
+        <textarea readonly class="w-full h-40 p-4 font-mono text-sm bg-gray-100 dark:bg-gray-900 rounded-lg border-2 border-gray-300 dark:border-gray-600">{{ exportedData() }}</textarea>
+        <button (click)="dataTransferMode.set('idle')" class="w-full bg-gray-500 text-white font-bold py-4 px-6 rounded-xl text-2xl min-h-[70px]">完成</button>
+      </div>
+    }
+
+    @if (dataTransferMode() === 'import') {
+      <form [formGroup]="importForm" (ngSubmit)="importData()" class="space-y-4">
+        <h3 class="text-2xl font-semibold">在此处粘贴代码：</h3>
+        <textarea formControlName="importData" class="w-full h-40 p-4 font-mono text-sm bg-gray-100 dark:bg-gray-900 rounded-lg border-2 border-gray-300 dark:border-gray-600"></textarea>
+        @if (importStatus(); as status) {
+          <p class="text-center text-xl" [class.text-green-600]="status.success" [class.text-red-600]="!status.success">{{ status.message }}</p>
+        }
+        <div class="flex gap-4">
+          <button type="submit" [disabled]="importForm.invalid" class="flex-1 bg-primary text-primary-content font-bold py-4 px-6 rounded-xl text-2xl min-h-[70px] disabled:bg-gray-400 disabled:cursor-not-allowed">导入</button>
+          <button type="button" (click)="dataTransferMode.set('idle'); importStatus.set(null)" class="flex-1 bg-gray-500 text-white font-bold py-4 px-6 rounded-xl text-2xl min-h-[70px]">取消</button>
+        </div>
+      </form>
+    }
+  </div>
+
+</div>

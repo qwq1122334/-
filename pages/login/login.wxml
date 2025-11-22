@@ -1,0 +1,69 @@
+<view class="container {{darkModeClass}}">
+  <view class="login-header">
+    <text class="app-title {{fontSizeClass}}">社区智慧养老</text>
+    <text class="app-subtitle {{fontSizeClass}}">让生活更美好</text>
+  </view>
+
+  <view class="login-content">
+    <!-- 登录表单 -->
+    <view class="form-container" wx:if="{{isLogin}}">
+      <view class="form-title {{fontSizeClass}}">登录</view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">用户名</text>
+        <input class="form-input" type="text" placeholder="请输入用户名" 
+               value="{{loginForm.username}}" 
+               data-form="loginForm" 
+               data-field="username" 
+               bindinput="handleInput"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">密码</text>
+        <input class="form-input" type="password" placeholder="请输入密码" 
+               value="{{loginForm.password}}" 
+               data-form="loginForm" 
+               data-field="password" 
+               bindinput="handleInput"/>
+      </view>
+      <button class="submit-btn" bindtap="handleLogin">登录</button>
+      <view class="switch-mode">
+        <text class="switch-text {{fontSizeClass}}">还没有账号？</text>
+        <text class="switch-link {{fontSizeClass}}" bindtap="switchMode">立即注册</text>
+      </view>
+    </view>
+
+    <!-- 注册表单 -->
+    <view class="form-container" wx:else>
+      <view class="form-title {{fontSizeClass}}">注册</view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">用户名</text>
+        <input class="form-input" type="text" placeholder="请输入用户名" 
+               value="{{registerForm.username}}" 
+               data-form="registerForm" 
+               data-field="username" 
+               bindinput="handleInput"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">密码</text>
+        <input class="form-input" type="password" placeholder="请输入密码（至少6位）" 
+               value="{{registerForm.password}}" 
+               data-form="registerForm" 
+               data-field="password" 
+               bindinput="handleInput"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">确认密码</text>
+        <input class="form-input" type="password" placeholder="请再次输入密码" 
+               value="{{registerForm.confirmPassword}}" 
+               data-form="registerForm" 
+               data-field="confirmPassword" 
+               bindinput="handleInput"/>
+      </view>
+      <button class="submit-btn" bindtap="handleRegister">注册</button>
+      <view class="switch-mode">
+        <text class="switch-text {{fontSizeClass}}">已有账号？</text>
+        <text class="switch-link {{fontSizeClass}}" bindtap="switchMode">立即登录</text>
+      </view>
+    </view>
+  </view>
+</view>
+

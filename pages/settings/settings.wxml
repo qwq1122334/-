@@ -1,0 +1,106 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">个人设置</text>
+  </view>
+
+  <view class="settings-list">
+    <!-- 字体大小设置 -->
+    <view class="setting-section">
+      <view class="section-header">
+        <text class="section-title {{fontSizeClass}}">字体大小</text>
+      </view>
+      <view class="font-size-options">
+        <view class="option-item {{settings.fontSize === 'default' ? 'active' : ''}}" 
+              data-size="default" 
+              bindtap="setFontSize">
+          <text class="option-label {{fontSizeClass}}">标准</text>
+        </view>
+        <view class="option-item {{settings.fontSize === 'large' ? 'active' : ''}}" 
+              data-size="large" 
+              bindtap="setFontSize">
+          <text class="option-label {{fontSizeClass}}">大号</text>
+        </view>
+        <view class="option-item {{settings.fontSize === 'extra-large' ? 'active' : ''}}" 
+              data-size="extra-large" 
+              bindtap="setFontSize">
+          <text class="option-label {{fontSizeClass}}">特大</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 深色模式 -->
+    <view class="setting-section">
+      <view class="setting-item">
+        <view class="setting-info">
+          <text class="setting-label {{fontSizeClass}}">深色模式</text>
+          <text class="setting-desc {{fontSizeClass}}">使用深色主题，保护眼睛</text>
+        </view>
+        <switch checked="{{settings.darkMode}}" bindchange="toggleDarkMode" color="#667eea"/>
+      </view>
+    </view>
+
+    <!-- 语音朗读 -->
+    <view class="setting-section">
+      <view class="setting-item">
+        <view class="setting-info">
+          <text class="setting-label {{fontSizeClass}}">语音朗读</text>
+          <text class="setting-desc {{fontSizeClass}}">开启后可以朗读通知内容</text>
+        </view>
+        <switch checked="{{settings.textToSpeech}}" bindchange="toggleTextToSpeech" color="#667eea"/>
+      </view>
+    </view>
+
+    <!-- 语音提示 -->
+    <view class="setting-section">
+      <view class="setting-item">
+        <view class="setting-info">
+          <text class="setting-label {{fontSizeClass}}">语音提示</text>
+          <text class="setting-desc {{fontSizeClass}}">开启后点击按钮会有语音提示</text>
+        </view>
+        <switch checked="{{settings.voicePrompt}}" bindchange="toggleVoicePrompt" color="#667eea"/>
+      </view>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="setting-section">
+      <view class="setting-item link-item" data-url="/pages/help/help" bindtap="navigateToPage">
+        <view class="setting-info">
+          <text class="setting-label {{fontSizeClass}}">使用帮助</text>
+          <text class="setting-desc {{fontSizeClass}}">查看使用说明和操作指南</text>
+        </view>
+        <text class="setting-arrow">›</text>
+      </view>
+      <view class="setting-item link-item" data-url="/pages/emergency/emergency" bindtap="navigateToPage">
+        <view class="setting-info">
+          <text class="setting-label {{fontSizeClass}}">紧急联系人</text>
+          <text class="setting-desc {{fontSizeClass}}">管理紧急联系人信息</text>
+        </view>
+        <text class="setting-arrow">›</text>
+      </view>
+      <view class="setting-item link-item" data-url="/pages/medication/medication" bindtap="navigateToPage">
+        <view class="setting-info">
+          <text class="setting-label {{fontSizeClass}}">用药提醒</text>
+          <text class="setting-desc {{fontSizeClass}}">设置和管理用药提醒</text>
+        </view>
+        <text class="setting-arrow">›</text>
+      </view>
+      <view class="setting-item link-item" data-url="/pages/examination/examination" bindtap="navigateToPage">
+        <view class="setting-info">
+          <text class="setting-label {{fontSizeClass}}">体检预约</text>
+          <text class="setting-desc {{fontSizeClass}}">管理体检预约记录</text>
+        </view>
+        <text class="setting-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 关于 -->
+    <view class="setting-section">
+      <view class="about-section">
+        <text class="app-name {{fontSizeClass}}">社区智慧养老</text>
+        <text class="app-version {{fontSizeClass}}">版本 1.0.0</text>
+        <text class="app-desc {{fontSizeClass}}">为社区老年人提供便捷的智慧养老服务</text>
+      </view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,306 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">健康记录</text>
+  </view>
+
+  <view class="action-buttons">
+    <button class="action-btn" data-type="bp" bindtap="showForm">记录血压</button>
+    <button class="action-btn" data-type="bs" bindtap="showForm">记录血糖</button>
+    <button class="action-btn" data-type="heart_rate" bindtap="showForm">记录心率</button>
+    <button class="action-btn" data-type="temperature" bindtap="showForm">记录体温</button>
+    <button class="action-btn" data-type="weight" bindtap="showForm">记录体重</button>
+    <button class="action-btn" data-type="steps" bindtap="showForm">记录步数</button>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="statistics-section" wx:if="{{statistics.bp || statistics.bs}}">
+    <text class="section-title {{fontSizeClass}}">数据统计（最近7天）</text>
+    <view class="stats-grid">
+      <view class="stat-item" wx:if="{{statistics.bp}}">
+        <text class="stat-label {{fontSizeClass}}">血压平均值</text>
+        <text class="stat-value {{fontSizeClass}}">{{statistics.bp.avg7.systolic}}/{{statistics.bp.avg7.diastolic}}</text>
+        <text class="stat-trend {{fontSizeClass}}">趋势：{{statistics.bp.trend}}</text>
+      </view>
+      <view class="stat-item" wx:if="{{statistics.bs}}">
+        <text class="stat-label {{fontSizeClass}}">血糖平均值</text>
+        <text class="stat-value {{fontSizeClass}}">{{statistics.bs.avg7}} mmol/L</text>
+        <text class="stat-trend {{fontSizeClass}}">趋势：{{statistics.bs.trend}}</text>
+      </view>
+      <view class="stat-item" wx:if="{{statistics.heartRate}}">
+        <text class="stat-label {{fontSizeClass}}">心率平均值</text>
+        <text class="stat-value {{fontSizeClass}}">{{statistics.heartRate.avg7}} 次/分</text>
+        <text class="stat-trend {{fontSizeClass}}">趋势：{{statistics.heartRate.trend}}</text>
+      </view>
+      <view class="stat-item" wx:if="{{statistics.temperature}}">
+        <text class="stat-label {{fontSizeClass}}">体温平均值</text>
+        <text class="stat-value {{fontSizeClass}}">{{statistics.temperature.avg7}}℃</text>
+        <text class="stat-trend {{fontSizeClass}}">趋势：{{statistics.temperature.trend}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 血压输入表单 -->
+  <view class="form-modal" wx:if="{{formType === 'bp'}}">
+    <view class="form-content">
+      <view class="form-header">
+        <text class="form-title {{fontSizeClass}}">记录血压</text>
+        <text class="form-close" bindtap="cancelForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">收缩压 (mmHg)</text>
+          <input class="form-input" type="number" placeholder="请输入收缩压" 
+                 value="{{bpForm.systolic}}" 
+                 data-form="bpForm" 
+                 data-field="systolic" 
+                 bindinput="handleInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">舒张压 (mmHg)</text>
+          <input class="form-input" type="number" placeholder="请输入舒张压" 
+                 value="{{bpForm.diastolic}}" 
+                 data-form="bpForm" 
+                 data-field="diastolic" 
+                 bindinput="handleInput"/>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-btn cancel" bindtap="cancelForm">取消</button>
+        <button class="form-btn submit" bindtap="saveBloodPressure">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 血糖输入表单 -->
+  <view class="form-modal" wx:if="{{formType === 'bs'}}">
+    <view class="form-content">
+      <view class="form-header">
+        <text class="form-title {{fontSizeClass}}">记录血糖</text>
+        <text class="form-close" bindtap="cancelForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">血糖值 (mmol/L)</text>
+          <input class="form-input" type="number" placeholder="请输入血糖值" 
+                 value="{{bsForm.sugarLevel}}" 
+                 data-form="bsForm" 
+                 data-field="sugarLevel" 
+                 bindinput="handleInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">测量类型</text>
+          <picker mode="selector" range="{{['空腹', '餐后', '随机']}}" 
+                  range-key="label"
+                  value="{{bsForm.sugarType === 'fasting' ? 0 : bsForm.sugarType === 'postprandial' ? 1 : 2}}"
+                  bindchange="handleSugarTypeChange">
+            <view class="picker-view">
+              <text>{{bsForm.sugarType === 'fasting' ? '空腹' : bsForm.sugarType === 'postprandial' ? '餐后' : '随机'}}</text>
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-btn cancel" bindtap="cancelForm">取消</button>
+        <button class="form-btn submit" bindtap="saveBloodSugar">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 心率输入表单 -->
+  <view class="form-modal" wx:if="{{formType === 'heart_rate'}}">
+    <view class="form-content">
+      <view class="form-header">
+        <text class="form-title {{fontSizeClass}}">记录心率</text>
+        <text class="form-close" bindtap="cancelForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">心率 (次/分)</text>
+          <input class="form-input" type="number" placeholder="请输入心率值" 
+                 value="{{heartRateForm.rate}}" 
+                 data-form="heartRateForm" 
+                 data-field="rate" 
+                 bindinput="handleInput"
+                 data-form-type="heart_rate"/>
+          <button class="voice-btn" bindtap="startRecord" bindtouchend="stopRecord">
+            {{isRecording ? '停止录音' : '🎤 语音输入'}}
+          </button>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-btn cancel" bindtap="cancelForm">取消</button>
+        <button class="form-btn submit" bindtap="saveHeartRate">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 体温输入表单 -->
+  <view class="form-modal" wx:if="{{formType === 'temperature'}}">
+    <view class="form-content">
+      <view class="form-header">
+        <text class="form-title {{fontSizeClass}}">记录体温</text>
+        <text class="form-close" bindtap="cancelForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">体温 (℃)</text>
+          <input class="form-input" type="digit" placeholder="请输入体温值" 
+                 value="{{temperatureForm.temperature}}" 
+                 data-form="temperatureForm" 
+                 data-field="temperature" 
+                 bindinput="handleInput"
+                 data-form-type="temperature"/>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-btn cancel" bindtap="cancelForm">取消</button>
+        <button class="form-btn submit" bindtap="saveTemperature">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 体重输入表单 -->
+  <view class="form-modal" wx:if="{{formType === 'weight'}}">
+    <view class="form-content">
+      <view class="form-header">
+        <text class="form-title {{fontSizeClass}}">记录体重</text>
+        <text class="form-close" bindtap="cancelForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">体重 (kg)</text>
+          <input class="form-input" type="digit" placeholder="请输入体重值" 
+                 value="{{weightForm.weight}}" 
+                 data-form="weightForm" 
+                 data-field="weight" 
+                 bindinput="handleInput"
+                 data-form-type="weight"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">目标体重 (kg，可选)</text>
+          <input class="form-input" type="digit" placeholder="请输入目标体重" 
+                 value="{{weightForm.targetWeight}}" 
+                 data-form="weightForm" 
+                 data-field="targetWeight" 
+                 bindinput="handleInput"
+                 data-form-type="weight"/>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-btn cancel" bindtap="cancelForm">取消</button>
+        <button class="form-btn submit" bindtap="saveWeight">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 步数输入表单 -->
+  <view class="form-modal" wx:if="{{formType === 'steps'}}">
+    <view class="form-content">
+      <view class="form-header">
+        <text class="form-title {{fontSizeClass}}">记录步数</text>
+        <text class="form-close" bindtap="cancelForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">步数</text>
+          <input class="form-input" type="number" placeholder="请输入今日步数" 
+                 value="{{stepsForm.steps}}" 
+                 data-form="stepsForm" 
+                 data-field="steps" 
+                 bindinput="handleInput"
+                 data-form-type="steps"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">目标步数（可选）</text>
+          <input class="form-input" type="number" placeholder="请输入目标步数" 
+                 value="{{stepsForm.targetSteps}}" 
+                 data-form="stepsForm" 
+                 data-field="targetSteps" 
+                 bindinput="handleInput"
+                 data-form-type="steps"/>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-btn cancel" bindtap="cancelForm">取消</button>
+        <button class="form-btn submit" bindtap="saveSteps">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图表区域 -->
+  <view class="chart-section" wx:if="{{chartData.length > 0}}">
+    <text class="section-title {{fontSizeClass}}">最近7天趋势</text>
+    <view class="chart-container">
+      <view class="chart-item" wx:for="{{chartData}}" wx:key="id">
+        <view class="chart-bars">
+          <view class="chart-bar bp-bar" style="height: {{item.systolicHeight}}" wx:if="{{item.systolic}}">
+            <text class="bar-value">{{item.systolic}}</text>
+          </view>
+          <view class="chart-bar bp-bar-diastolic" style="height: {{item.diastolicHeight}}" wx:if="{{item.diastolic}}">
+            <text class="bar-value">{{item.diastolic}}</text>
+          </view>
+          <view class="chart-bar bs-bar" style="height: {{item.sugarHeight}}" wx:if="{{item.sugarLevel}}">
+            <text class="bar-value">{{item.sugarLevel}}</text>
+          </view>
+        </view>
+        <text class="chart-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="records-section">
+    <view class="section-header">
+      <text class="section-title {{fontSizeClass}}">历史记录</text>
+      <view class="header-actions">
+        <text class="share-btn" bindtap="shareData">分享</text>
+        <text class="export-btn" bindtap="exportPDF">导出</text>
+      </view>
+    </view>
+    <view class="records-list">
+      <view class="record-item" wx:for="{{records}}" wx:key="id">
+        <view class="record-info">
+          <view class="record-type">
+            <text class="type-icon">{{item.type === 'blood_pressure' ? '🩺' : item.type === 'blood_sugar' ? '🩸' : item.type === 'heart_rate' ? '❤️' : item.type === 'temperature' ? '🌡️' : item.type === 'weight' ? '⚖️' : '🚶'}}</text>
+            <text class="type-text {{fontSizeClass}}">
+              {{item.type === 'blood_pressure' ? '血压' : item.type === 'blood_sugar' ? '血糖' : item.type === 'heart_rate' ? '心率' : item.type === 'temperature' ? '体温' : item.type === 'weight' ? '体重' : '步数'}}
+            </text>
+          </view>
+          <view class="record-value">
+            <text class="value-text {{fontSizeClass}}">
+              <text wx:if="{{item.systolic}}">{{item.systolic}}/{{item.diastolic}} mmHg</text>
+              <text wx:if="{{item.sugarLevel}}">{{item.sugarLevel}} mmol/L ({{item.sugarType === 'fasting' ? '空腹' : item.sugarType === 'postprandial' ? '餐后' : '随机'}})</text>
+              <text wx:if="{{item.rate}}">{{item.rate}} 次/分</text>
+              <text wx:if="{{item.temperature}}">{{item.temperature}}℃</text>
+              <text wx:if="{{item.weight}}">{{item.weight}} kg</text>
+              <text wx:if="{{item.steps}}">{{item.steps}} 步</text>
+            </text>
+            <text class="value-time {{fontSizeClass}}">{{item.formattedTime}}</text>
+          </view>
+        </view>
+        <text class="delete-btn" data-id="{{item.id}}" bindtap="deleteRecord">删除</text>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{records.length === 0}}">
+      <text class="empty-text {{fontSizeClass}}">暂无记录，开始记录您的健康数据吧</text>
+    </view>
+  </view>
+
+  <!-- 导入数据确认弹窗 -->
+  <view class="modal-overlay" wx:if="{{showImportModal}}" bindtap="handleCancelImport">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title {{fontSizeClass}}">导入数据</text>
+      </view>
+      <view class="modal-body">
+        <text class="modal-text {{fontSizeClass}}">检测到分享的健康记录数据，是否导入？</text>
+        <text class="modal-count {{fontSizeClass}}">共 {{importedData.length}} 条记录</text>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="handleCancelImport">取消</button>
+        <button class="modal-btn confirm" bindtap="handleConfirmImport">确认导入</button>
+      </view>
+    </view>
+  </view>
+</view>
+

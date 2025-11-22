@@ -1,0 +1,21 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">使用帮助</text>
+  </view>
+
+  <view class="help-list">
+    <view class="help-item" wx:for="{{helpItems}}" wx:key="id">
+      <view class="help-header" data-id="{{item.id}}" bindtap="toggleHelp">
+        <text class="help-title {{fontSizeClass}}">{{item.title}}</text>
+        <text class="help-arrow">{{selectedId === item.id ? '▼' : '▶'}}</text>
+      </view>
+      <view class="help-content {{selectedId === item.id ? 'show' : ''}}" wx:if="{{selectedId === item.id}}">
+        <text class="help-text {{fontSizeClass}}">{{item.content}}</text>
+        <button class="speak-btn" data-title="{{item.title}}" data-content="{{item.content}}" bindtap="speakHelp">
+          🔊 朗读
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
+

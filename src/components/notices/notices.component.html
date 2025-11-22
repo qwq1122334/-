@@ -1,0 +1,31 @@
+<div class="space-y-6">
+  @for (notice of notices(); track notice.id) {
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+      <button (click)="selectNotice(notice)" class="w-full text-left p-6 flex justify-between items-center">
+        <div>
+          <h3 class="text-2xl font-bold text-primary">{{ notice.title }}</h3>
+          <p class="text-gray-600 dark:text-gray-400 mt-1">{{ notice.date }}</p>
+        </div>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 transition-transform duration-300" [class.rotate-180]="selectedNotice()?.id === notice.id" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      @if (selectedNotice()?.id === notice.id) {
+        <div class="p-6 border-t border-gray-200 dark:border-gray-700">
+          <p class="text-xl leading-relaxed">{{ notice.summary }}</p>
+          @if (settingsService.textToSpeech()) {
+            <button (click)="speak(notice.title + '. ' + notice.summary)" 
+                    class="mt-4 flex items-center gap-2 bg-primary text-primary-content font-bold py-3 px-6 rounded-xl text-lg hover:bg-primary-focus transition-transform active:scale-95 min-h-[60px]">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.858 5.858a9 9 0 0112.728 0m-3.536 3.536a5 5 0 010 7.072M12 12a1 1 0 11-2 0 1 1 0 012 0z" /></svg>
+              <span>{{ isSpeaking() ? '停止朗读' : '朗读' }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  } @empty {
+    <div class="text-center py-10">
+      <p class="text-xl text-gray-600 dark:text-gray-400">暂无社区通知。</p>
+    </div>
+  }
+</div>

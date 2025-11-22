@@ -1,0 +1,74 @@
+<div class="space-y-8">
+  <!-- Appearance Settings -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-bold mb-6 border-b pb-4 dark:border-gray-600">外观设置</h2>
+
+    <!-- Font Size -->
+    <div class="mb-6">
+      <h3 class="text-2xl font-semibold mb-4">字体大小</h3>
+      <div class="flex justify-around gap-4">
+        <button (click)="setFontSize('default')" 
+                [class.bg-primary]="fontSize() === 'default'"
+                [class.text-primary-content]="fontSize() === 'default'"
+                class="flex-1 border-2 border-primary text-primary dark:text-gray-200 font-bold py-4 px-6 rounded-xl text-xl min-h-[70px] transition-colors">
+          默认
+        </button>
+        <button (click)="setFontSize('large')" 
+                [class.bg-primary]="fontSize() === 'large'"
+                [class.text-primary-content]="fontSize() === 'large'"
+                class="flex-1 border-2 border-primary text-primary dark:text-gray-200 font-bold py-4 px-6 rounded-xl text-2xl min-h-[70px] transition-colors">
+          大号
+        </button>
+        <button (click)="setFontSize('extra-large')" 
+                [class.bg-primary]="fontSize() === 'extra-large'"
+                [class.text-primary-content]="fontSize() === 'extra-large'"
+                class="flex-1 border-2 border-primary text-primary dark:text-gray-200 font-bold py-4 px-6 rounded-xl text-2xl min-h-[70px] transition-colors">
+          超大号
+        </button>
+      </div>
+    </div>
+
+    <!-- Dark Mode -->
+    <div>
+      <h3 class="text-2xl font-semibold mb-4">护眼模式</h3>
+      <button (click)="toggleDarkMode()" class="w-full flex items-center justify-between bg-gray-100 dark:bg-gray-700 p-6 rounded-xl text-2xl">
+        <span>{{ darkMode() ? '关闭' : '开启' }}</span>
+        <div class="w-16 h-9 rounded-full p-1 flex items-center transition-colors" [class.bg-primary]="darkMode()" [class.bg-gray-300]="!darkMode()">
+            <div class="w-7 h-7 bg-white rounded-full shadow-md transform transition-transform" [class.translate-x-7]="darkMode()"></div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Accessibility Settings -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-bold mb-6 border-b pb-4 dark:border-gray-600">辅助功能</h2>
+    <h3 class="text-2xl font-semibold mb-4">语音朗读</h3>
+    <button (click)="toggleTextToSpeech()" class="w-full flex items-center justify-between bg-gray-100 dark:bg-gray-700 p-6 rounded-xl text-2xl">
+        <span>{{ textToSpeech() ? '已开启' : '已关闭' }}</span>
+        <div class="w-16 h-9 rounded-full p-1 flex items-center transition-colors" [class.bg-primary]="textToSpeech()" [class.bg-gray-300]="!textToSpeech()">
+            <div class="w-7 h-7 bg-white rounded-full shadow-md transform transition-transform" [class.translate-x-7]="textToSpeech()"></div>
+        </div>
+      </button>
+  </div>
+  
+  <!-- Help Center -->
+  <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg">
+    <h2 class="text-3xl font-bold mb-6 border-b pb-4 dark:border-gray-600">帮助中心</h2>
+    <div class="space-y-4 text-xl">
+      <div>
+        <h3 class="font-semibold">如何记录健康数据？</h3>
+        <p class="text-gray-600 dark:text-gray-400">从主屏幕进入“健康记录”页面，然后点击大按钮输入您的数值。</p>
+      </div>
+      <div>
+        <h3 class="font-semibold">如何加入兴趣小组？</h3>
+        <p class="text-gray-600 dark:text-gray-400">在“兴趣小组”页面上，点击小组下方的“显示信息”即可查看如何加入的说明。</p>
+      </div>
+      <div>
+        <h3 class="font-semibold">如何与家人分享我的数据？</h3>
+        <p class="text-gray-600 dark:text-gray-400">进入“健康记录”，滚动到底部，点击“导出我的数据”，然后复制生成的代码发送给他们。他们可以使用“导入数据”来查看您的记录。</p>
+      </div>
+    </div>
+  </div>
+
+</div>

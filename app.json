@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/index/index",
+    "pages/notices/notices",
+    "pages/hobbies/hobbies",
+    "pages/health/health",
+    "pages/settings/settings",
+    "pages/webview/webview",
+    "pages/help/help",
+    "pages/emergency/emergency",
+    "pages/medication/medication",
+    "pages/examination/examination",
+    "pages/service/service"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#667eea",
+    "navigationBarTitleText": "社区智慧养老",
+    "navigationBarTextStyle": "white",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

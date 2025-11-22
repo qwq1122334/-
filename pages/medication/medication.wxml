@@ -1,0 +1,88 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">用药提醒</text>
+    <button class="add-btn" bindtap="showAddForm">+ 添加用药</button>
+  </view>
+
+  <!-- 用药列表 -->
+  <view class="medications-list">
+    <view class="medication-item" wx:for="{{medications}}" wx:key="id">
+      <view class="medication-info">
+        <view class="medication-header">
+          <text class="medication-name {{fontSizeClass}}">{{item.name}}</text>
+          <text class="medication-time {{fontSizeClass}}">{{item.time}}</text>
+        </view>
+        <view class="medication-details">
+          <text class="detail-text {{fontSizeClass}}">每日 {{item.frequency}} 次，每次 {{item.dosage}} 片</text>
+          <text class="detail-text {{fontSizeClass}}" wx:if="{{item.notes}}">{{item.notes}}</text>
+        </view>
+        <view class="medication-actions">
+          <button class="action-btn taken" data-id="{{item.id}}" bindtap="markTaken">
+            <text wx:if="{{item.isTakenToday}}">✓ 已服用</text>
+            <text wx:else>标记已服用</text>
+          </button>
+          <text class="delete-btn" data-id="{{item.id}}" bindtap="deleteMedication">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{medications.length === 0}}">
+    <text class="empty-text {{fontSizeClass}}">暂无用药记录，点击上方按钮添加</text>
+  </view>
+
+  <!-- 添加表单 -->
+  <view class="form-modal" wx:if="{{showAddForm}}" bindtap="closeForm">
+    <view class="form-content" catchtap="stopPropagation">
+      <view class="form-header">
+        <text class="form-title {{fontSizeClass}}">添加用药</text>
+        <text class="form-close" bindtap="closeForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">药品名称</text>
+          <input class="form-input" type="text" placeholder="请输入药品名称" 
+                 value="{{formData.name}}" 
+                 data-field="name" 
+                 bindinput="handleInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">用药时间</text>
+          <picker mode="time" value="{{formData.time}}" bindchange="handleTimeChange">
+            <view class="picker-view">
+              <text wx:if="{{formData.time}}">{{formData.time}}</text>
+              <text wx:else class="placeholder">请选择用药时间</text>
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">每日次数</text>
+          <input class="form-input" type="number" placeholder="请输入每日次数" 
+                 value="{{formData.frequency}}" 
+                 data-field="frequency" 
+                 bindinput="handleInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">每次用量</text>
+          <input class="form-input" type="number" placeholder="请输入每次用量（片/粒）" 
+                 value="{{formData.dosage}}" 
+                 data-field="dosage" 
+                 bindinput="handleInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">备注</text>
+          <textarea class="form-textarea" placeholder="请输入备注信息（可选）" 
+                    value="{{formData.notes}}" 
+                    data-field="notes" 
+                    bindinput="handleInput"
+                    maxlength="200"/>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-btn cancel" bindtap="closeForm">取消</button>
+        <button class="form-btn submit" bindtap="saveMedication">保存</button>
+      </view>
+    </view>
+  </view>
+</view>
+

@@ -1,0 +1,67 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">紧急联系人</text>
+    <button class="add-btn" bindtap="showAddForm">+ 添加联系人</button>
+  </view>
+
+  <!-- 联系人列表 -->
+  <view class="contacts-list">
+    <view class="contact-item" wx:for="{{contacts}}" wx:key="id">
+      <view class="contact-info">
+        <view class="contact-header">
+          <text class="contact-name {{fontSizeClass}}">{{item.name}}</text>
+          <text class="contact-relation {{fontSizeClass}}">{{item.relation}}</text>
+        </view>
+        <view class="contact-phone">
+          <text class="phone-text {{fontSizeClass}}">{{item.phone}}</text>
+        </view>
+      </view>
+      <view class="contact-actions">
+        <button class="call-btn" data-phone="{{item.phone}}" bindtap="makeCall">📞 拨打</button>
+        <text class="delete-btn" data-id="{{item.id}}" bindtap="deleteContact">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{contacts.length === 0}}">
+    <text class="empty-text {{fontSizeClass}}">暂无紧急联系人，点击上方按钮添加</text>
+  </view>
+
+  <!-- 添加表单 -->
+  <view class="form-modal" wx:if="{{showAddForm}}" bindtap="closeForm">
+    <view class="form-content" catchtap="stopPropagation">
+      <view class="form-header">
+        <text class="form-title {{fontSizeClass}}">添加联系人</text>
+        <text class="form-close" bindtap="closeForm">×</text>
+      </view>
+      <view class="form-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">姓名</text>
+          <input class="form-input" type="text" placeholder="请输入联系人姓名" 
+                 value="{{formData.name}}" 
+                 data-field="name" 
+                 bindinput="handleInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">电话</text>
+          <input class="form-input" type="number" placeholder="请输入手机号码" 
+                 value="{{formData.phone}}" 
+                 data-field="phone" 
+                 bindinput="handleInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">关系</text>
+          <input class="form-input" type="text" placeholder="请输入关系（如：家人、朋友）" 
+                 value="{{formData.relation}}" 
+                 data-field="relation" 
+                 bindinput="handleInput"/>
+        </view>
+      </view>
+      <view class="form-footer">
+        <button class="form-btn cancel" bindtap="closeForm">取消</button>
+        <button class="form-btn submit" bindtap="saveContact">保存</button>
+      </view>
+    </view>
+  </view>
+</view>
+

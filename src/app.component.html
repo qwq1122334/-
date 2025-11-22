@@ -1,0 +1,15 @@
+<div class="max-w-screen-md mx-auto min-h-screen flex flex-col">
+  <app-header></app-header>
+  <main class="flex-grow p-5">
+    <router-outlet></router-outlet>
+  </main>
+</div>
+
+@if (showHealthReminder()) {
+  <app-modal (closeModal)="closeModal()">
+    <h2 class="text-2xl font-bold mb-4 text-red-600">健康提醒</h2>
+    <p class="text-lg">
+      您已超过一天未记录健康数据，建议您及时测量。
+    </p>
+  </app-modal>
+}
