@@ -1,0 +1,137 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">社区通知管理</text>
+    <button class="add-btn" bindtap="showAddNoticeForm">添加通知</button>
+  </view>
+
+  <!-- 通知列表 -->
+  <view class="notice-list">
+    <view class="notice-item" wx:for="{{notices}}" wx:key="id">
+      <view class="notice-header">
+        <view class="notice-basic">
+          <text class="notice-title {{fontSizeClass}}">{{item.title}}</text>
+          <text class="notice-priority {{fontSizeClass}} priority-{{item.priority}}">
+            {{item.priority === 'high' ? '高' : item.priority === 'medium' ? '中' : '低'}}
+          </text>
+        </view>
+        <text class="notice-date {{fontSizeClass}}">{{formatTime(item.publishTime)}}</text>
+      </view>
+      <text class="notice-content {{fontSizeClass}}">{{item.content}}</text>
+      <view class="notice-meta">
+        <text class="notice-receiver {{fontSizeClass}}">接收人群：{{item.receiver}}</text>
+      </view>
+      <view class="notice-actions">
+        <button class="edit-btn" bindtap="showEditNoticeForm" data-notice="{{item}}">编辑</button>
+        <button class="delete-btn" bindtap="showDeleteNoticeModal" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加通知表单 -->
+  <view class="form-modal" wx:if="{{showAddForm}}">
+    <view class="modal-mask" bindtap="hideAddNoticeForm"></view>
+    <view class="modal-dialog" bindtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title {{fontSizeClass}}">添加社区通知</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">通知标题</text>
+          <input class="form-input" type="text" placeholder="请输入通知标题" 
+                 value="{{newNotice.title}}" 
+                 data-field="title" 
+                 bindinput="handleNoticeInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">通知内容</text>
+          <textarea class="form-textarea" placeholder="请输入通知内容" 
+                    value="{{newNotice.content}}" 
+                    data-field="content" 
+                    bindinput="handleNoticeInput" 
+                    auto-height/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">发布时间</text>
+          <input class="form-input" type="text" placeholder="请输入发布时间" 
+                 value="{{formatTime(newNotice.publishTime)}}" 
+                 data-field="publishTime" 
+                 bindinput="handleNoticeInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">优先级</text>
+          <picker value="{{newNotice.priorityIndex}}" range="{{priorityOptions}}" bindchange="onPriorityChange">
+            <view class="picker-select">
+              {{priorityOptions[newNotice.priorityIndex]}}
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">接收人群</text>
+          <picker value="{{newNotice.receiverIndex}}" range="{{receiverOptions}}" bindchange="onReceiverChange">
+            <view class="picker-select">
+              {{receiverOptions[newNotice.receiverIndex]}}
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hideAddNoticeForm">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="addNotice">确认</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑通知表单 -->
+  <view class="form-modal" wx:if="{{showEditForm}}">
+    <view class="modal-mask" bindtap="hideEditNoticeForm"></view>
+    <view class="modal-dialog" bindtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title {{fontSizeClass}}">编辑社区通知</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">通知标题</text>
+          <input class="form-input" type="text" placeholder="请输入通知标题" 
+                 value="{{editingNotice.title}}" 
+                 data-field="title" 
+                 bindinput="handleNoticeInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">通知内容</text>
+          <textarea class="form-textarea" placeholder="请输入通知内容" 
+                    value="{{editingNotice.content}}" 
+                    data-field="content" 
+                    bindinput="handleNoticeInput" 
+                    auto-height/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">发布时间</text>
+          <input class="form-input" type="text" placeholder="请输入发布时间" 
+                 value="{{formatTime(editingNotice.publishTime)}}" 
+                 data-field="publishTime" 
+                 bindinput="handleNoticeInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">优先级</text>
+          <picker value="{{editingNotice.priorityIndex}}" range="{{priorityOptions}}" bindchange="onEditPriorityChange">
+            <view class="picker-select">
+              {{priorityOptions[editingNotice.priorityIndex]}}
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">接收人群</text>
+          <picker value="{{editingNotice.receiverIndex}}" range="{{receiverOptions}}" bindchange="onEditReceiverChange">
+            <view class="picker-select">
+              {{receiverOptions[editingNotice.receiverIndex]}}
+            </view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hideEditNoticeForm">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="editNotice">确认</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,505 @@
+/* pages/admin/staff-manage.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+/* 深色模式 */
+.container.dark-mode {
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+/* 页面头部 */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.header-left .page-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #3274d6;
+}
+
+/* 深色模式标题 */
+.dark-mode .page-title {
+  color: #4a90e2;
+}
+
+.header-right .add-btn {
+  background-color: #52c41a;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 12rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.header-right .add-btn:active {
+  background-color: #389e0d;
+}
+
+/* 服务人员列表 */
+.staff-list {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 深色模式列表 */
+.dark-mode .staff-list {
+  background-color: #2c2c2c;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.3);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+}
+
+/* 深色模式标题 */
+.dark-mode .section-title {
+  color: #ddd;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}
+
+/* 服务人员网格 */
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300rpx, 1fr));
+  gap: 20rpx;
+}
+
+/* 服务人员卡片 */
+.staff-card {
+  background-color: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2rpx 5rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 深色模式卡片 */
+.dark-mode .staff-card {
+  background-color: #3a3a3a;
+  box-shadow: 0 2rpx 5rpx rgba(0, 0, 0, 0.3);
+}
+
+.staff-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: #3274d6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 50rpx;
+  margin-bottom: 15rpx;
+}
+
+.staff-info {
+  text-align: center;
+  margin-bottom: 20rpx;
+  flex: 1;
+}
+
+.staff-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+/* 深色模式文字 */
+.dark-mode .staff-name {
+  color: #ddd;
+}
+
+.staff-role {
+  font-size: 24rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+}
+
+/* 深色模式文字 */
+.dark-mode .staff-role {
+  color: #aaa;
+}
+
+.staff-phone {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 深色模式文字 */
+.dark-mode .staff-phone {
+  color: #888;
+}
+
+.staff-actions {
+  display: flex;
+  gap: 10rpx;
+  width: 100%;
+}
+
+.edit-btn {
+  flex: 1;
+  background-color: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 6rpx;
+  padding: 10rpx;
+  font-size: 24rpx;
+}
+
+.edit-btn:active {
+  background-color: #096dd9;
+}
+
+.delete-btn {
+  flex: 1;
+  background-color: #ff4d4f;
+  color: white;
+  border: none;
+  border-radius: 6rpx;
+  padding: 10rpx;
+  font-size: 24rpx;
+}
+
+.delete-btn:active {
+  background-color: #cf1322;
+}
+
+/* 表单样式 */
+.form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.form-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  border-radius: 16rpx;
+  width: 80%;
+  max-width: 600rpx;
+  z-index: 1000;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 深色模式表单 */
+.dark-mode .form-container {
+  background-color: #2c2c2c;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.3);
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+/* 深色模式表单头部 */
+.dark-mode .form-header {
+  border-bottom: 1rpx solid #444;
+}
+
+.form-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 深色模式表单标题 */
+.dark-mode .form-title {
+  color: #ddd;
+}
+
+.close-btn {
+  font-size: 40rpx;
+  color: #999;
+  cursor: pointer;
+}
+
+.form-content {
+  padding: 30rpx;
+}
+
+.form-item {
+  margin-bottom: 25rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  margin-bottom: 10rpx;
+  color: #333;
+}
+
+/* 深色模式表单标签 */
+.dark-mode .form-label {
+  color: #ddd;
+}
+
+.form-input {
+  width: 100%;
+  padding: 15rpx;
+  border: 1rpx solid #d9d9d9;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+  background-color: #fff;
+  color: #333;
+}
+
+/* 深色模式表单输入 */
+.dark-mode .form-input {
+  border-color: #444;
+  background-color: #3a3a3a;
+  color: #ddd;
+}
+
+.form-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 30rpx 30rpx;
+}
+
+.cancel-btn {
+  flex: 1;
+  background-color: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 8rpx;
+  padding: 15rpx;
+  font-size: 28rpx;
+}
+
+/* 深色模式取消按钮 */
+.dark-mode .cancel-btn {
+  background-color: #444;
+  color: #ddd;
+}
+
+.confirm-btn {
+  flex: 1;
+  background-color: #1890ff;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 15rpx;
+  font-size: 28rpx;
+}
+
+.confirm-btn:active {
+  background-color: #096dd9;
+}
+
+/* 模态框样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.modal-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #fff;
+  border-radius: 16rpx;
+  width: 70%;
+  max-width: 500rpx;
+  z-index: 1000;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+}
+
+/* 深色模式模态框 */
+.dark-mode .modal-container {
+  background-color: #2c2c2c;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+/* 深色模式模态框头部 */
+.dark-mode .modal-header {
+  border-bottom: 1rpx solid #444;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+}
+
+/* 深色模式模态框标题 */
+.dark-mode .modal-title {
+  color: #ddd;
+}
+
+.modal-content {
+  padding: 30rpx;
+  text-align: center;
+}
+
+.modal-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 深色模式模态框文字 */
+.dark-mode .modal-text {
+  color: #ddd;
+}
+
+.modal-actions {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+/* 深色模式模态框操作区 */
+.dark-mode .modal-actions {
+  border-top: 1rpx solid #444;
+}
+
+.modal-cancel,
+.modal-confirm {
+  flex: 1;
+  padding: 20rpx;
+  border: none;
+  font-size: 28rpx;
+}
+
+.modal-cancel {
+  background-color: #f0f0f0;
+  color: #333;
+  border-radius: 0 0 0 16rpx;
+}
+
+/* 深色模式取消按钮 */
+.dark-mode .modal-cancel {
+  background-color: #444;
+  color: #ddd;
+}
+
+.modal-confirm {
+  background-color: #ff4d4f;
+  color: white;
+  border-radius: 0 0 16rpx 0;
+}
+
+.modal-confirm:active {
+  background-color: #cf1322;
+}
+
+/* 字体大小 */
+.font-size-large .page-title {
+  font-size: 42rpx;
+}
+
+.font-size-large .section-title {
+  font-size: 36rpx;
+}
+
+.font-size-large .staff-name {
+  font-size: 32rpx;
+}
+
+.font-size-large .staff-role,
+.font-size-large .staff-phone {
+  font-size: 28rpx;
+}
+
+.font-size-large .form-title,
+.font-size-large .modal-title {
+  font-size: 36rpx;
+}
+
+.font-size-large .form-label,
+.font-size-large .form-input,
+.font-size-large .modal-text {
+  font-size: 32rpx;
+}
+
+.font-size-extra-large .page-title {
+  font-size: 48rpx;
+}
+
+.font-size-extra-large .section-title {
+  font-size: 40rpx;
+}
+
+.font-size-extra-large .staff-name {
+  font-size: 36rpx;
+}
+
+.font-size-extra-large .staff-role,
+.font-size-extra-large .staff-phone {
+  font-size: 32rpx;
+}
+
+.font-size-extra-large .form-title,
+.font-size-extra-large .modal-title {
+  font-size: 40rpx;
+}
+
+.font-size-extra-large .form-label,
+.font-size-extra-large .form-input,
+.font-size-extra-large .modal-text {
+  font-size: 36rpx;
+}
+
+/* 响应式设计 */
+@media (max-width: 768rpx) {
+  .staff-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-container,
+  .modal-container {
+    width: 90%;
+  }
+  
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15rpx;
+  }
+}

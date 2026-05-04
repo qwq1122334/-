@@ -11,15 +11,28 @@
     "pages/emergency/emergency",
     "pages/medication/medication",
     "pages/examination/examination",
-    "pages/service/service"
+    "pages/service/service",
+    "pages/social/social",
+    "pages/staff/staff",
+    "pages/agreement/user-agreement",
+    "pages/agreement/privacy-policy",
+    "pages/admin/login",
+    "pages/admin/index",
+    "pages/admin/notices",
+    "pages/admin/hobbies",
+    "pages/admin/social",
+    "pages/admin/admin-manage",
+    "pages/admin/super-settings",
+    "pages/admin/staff-manage"
   ],
   "window": {
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#667eea",
-    "navigationBarTitleText": "社区智慧养老",
+    "navigationBarTitleText": "盒知岁君",
     "navigationBarTextStyle": "white",
     "enablePullDownRefresh": false
   },
   "style": "v2",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
 }

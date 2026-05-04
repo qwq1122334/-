@@ -1,8 +1,7 @@
-import { Component, ChangeDetectionStrategy, signal, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+// 微信小程序公告组件
 import { SettingsService } from '../../services/settings.service';
 
-interface Notice {
+export interface Notice {
   id: number;
   title: string;
   summary: string;
@@ -10,42 +9,70 @@ interface Notice {
   date: string;
 }
 
-@Component({
-  selector: 'app-notices',
-  templateUrl: './notices.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule]
-})
 export class NoticesComponent {
-  settingsService = inject(SettingsService);
+  private settingsService: SettingsService;
   
-  notices = signal<Notice[]>([
+  // 使用普通变量替代Angular的signal
+  private _notices: Notice[] = [
     { id: 1, title: '社区花园春季种植日', summary: '本周六和我们一起种植新的花卉和蔬菜。', content: '关于种植日的全部详情...', date: '2024年5月15日' },
     { id: 2, title: '每周象棋俱乐部会议', summary: '象棋俱乐部将于周三在社区中心举行会议。', content: '欢迎所有水平的爱好者参加...', date: '2024年5月12日' },
     { id: 3, title: '关于垃圾收集的重要更新', summary: '下个月开始将实行新的垃圾和回收物收集时间表。', content: '请注意新的收集日期...', date: '2024年5月10日' }
-  ]);
+  ];
   
-  selectedNotice = signal<Notice | null>(null);
+  private _selectedNotice: Notice | null = null;
+  private _isSpeaking = false;
 
-  isSpeaking = signal(false);
+  constructor() {
+    // 直接实例化服务
+    this.settingsService = new SettingsService();
+  }
+
+  // 微信小程序页面初始化方法
+  onLoad() {
+    // 页面加载时的逻辑
+  }
+  
+  // 使用getter替代signal()调用
+  get notices(): Notice[] {
+    return this._notices;
+  }
+  
+  get selectedNotice(): Notice | null {
+    return this._selectedNotice;
+  }
+  
+  get isSpeaking(): boolean {
+    return this._isSpeaking;
+  }
 
   selectNotice(notice: Notice) {
-    this.selectedNotice.set(this.selectedNotice()?.id === notice.id ? null : notice);
+    this._selectedNotice = this._selectedNotice?.id === notice.id ? null : notice;
   }
 
   speak(text: string) {
-    if (!this.settingsService.textToSpeech()) return;
+    // 检查是否开启了文字转语音
+    if (!this.settingsService.textToSpeech) return;
 
-    if (this.isSpeaking()) {
-      window.speechSynthesis.cancel();
-      this.isSpeaking.set(false);
+    if (this._isSpeaking) {
+      if (typeof window !== 'undefined' && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+      this._isSpeaking = false;
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.onstart = () => this.isSpeaking.set(true);
-    utterance.onend = () => this.isSpeaking.set(false);
-    utterance.onerror = () => this.isSpeaking.set(false);
-    window.speechSynthesis.speak(utterance);
+    // 检查是否支持Web Speech API
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.onstart = () => this._isSpeaking = true;
+        utterance.onend = () => this._isSpeaking = false;
+        utterance.onerror = () => this._isSpeaking = false;
+        window.speechSynthesis.speak(utterance);
+      } catch (error) {
+        console.error('语音合成失败:', error);
+        this._isSpeaking = false;
+      }
+    }
   }
 }

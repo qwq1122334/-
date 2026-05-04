@@ -90,7 +90,6 @@
         <view class="form-item">
           <text class="form-label {{fontSizeClass}}">测量类型</text>
           <picker mode="selector" range="{{['空腹', '餐后', '随机']}}" 
-                  range-key="label"
                   value="{{bsForm.sugarType === 'fasting' ? 0 : bsForm.sugarType === 'postprandial' ? 1 : 2}}"
                   bindchange="handleSugarTypeChange">
             <view class="picker-view">

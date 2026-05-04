@@ -1,0 +1,202 @@
+/* pages/admin/super-settings.wxss */
+.container {
+  padding: 20rpx;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+/* 深色模式 */
+.container.dark-mode {
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+/* 页面头部 */
+.page-header {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 深色模式头部 */
+.dark-mode .page-header {
+  background-color: #2c2c2c;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.3);
+}
+
+.page-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 深色模式标题 */
+.dark-mode .page-title {
+  color: #ddd;
+}
+
+/* 表单容器 */
+.form-container {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 深色模式表单容器 */
+.dark-mode .form-container {
+  background-color: #2c2c2c;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.3);
+}
+
+.form-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  color: #333;
+  border-bottom: 2rpx solid #eee;
+  padding-bottom: 10rpx;
+}
+
+/* 深色模式表单标题 */
+.dark-mode .form-title {
+  color: #ddd;
+  border-bottom-color: #444;
+}
+
+/* 表单项目 */
+.form-item {
+  margin-bottom: 20rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 500;
+  margin-bottom: 10rpx;
+  color: #666;
+}
+
+/* 深色模式表单标签 */
+.dark-mode .form-label {
+  color: #bbb;
+}
+
+.form-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  color: #333;
+  background-color: #f8f8f8;
+}
+
+/* 深色模式输入框 */
+.dark-mode .form-input {
+  border-color: #444;
+  color: #ddd;
+  background-color: #3a3a3a;
+}
+
+.form-input:focus {
+  border-color: #3274d6;
+  outline: none;
+}
+
+/* 深色模式输入框聚焦 */
+.dark-mode .form-input:focus {
+  border-color: #4a90e2;
+}
+
+/* 密码规则提示 */
+.password-rule {
+  font-size: 20rpx;
+  color: #999;
+  margin-top: 5rpx;
+}
+
+/* 深色模式密码规则 */
+.dark-mode .password-rule {
+  color: #777;
+}
+
+/* 按钮样式 */
+.btn {
+  width: 100%;
+  padding: 20rpx;
+  border: none;
+  border-radius: 8rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  margin-top: 20rpx;
+}
+
+.confirm-btn {
+  background-color: #3274d6;
+  color: white;
+}
+
+.confirm-btn:active {
+  background-color: #2860b4;
+}
+
+/* 深色模式确认按钮 */
+.dark-mode .confirm-btn {
+  background-color: #4a90e2;
+}
+
+.dark-mode .confirm-btn:active {
+  background-color: #357abd;
+}
+
+/* 字体大小 */
+.font-size-large .page-title {
+  font-size: 36rpx;
+}
+
+.font-size-large .form-title {
+  font-size: 32rpx;
+}
+
+.font-size-large .form-label {
+  font-size: 28rpx;
+}
+
+.font-size-large .form-input {
+  font-size: 28rpx;
+}
+
+.font-size-extra-large .page-title {
+  font-size: 40rpx;
+}
+
+.font-size-extra-large .form-title {
+  font-size: 36rpx;
+}
+
+.font-size-extra-large .form-label {
+  font-size: 32rpx;
+}
+
+.font-size-extra-large .form-input {
+  font-size: 32rpx;
+}
+
+/* 响应式设计 */
+@media (max-width: 768rpx) {
+  .form-container {
+    padding: 20rpx;
+  }
+  
+  .form-input {
+    padding: 15rpx;
+  }
+  
+  .btn {
+    padding: 15rpx;
+  }
+}

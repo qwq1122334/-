@@ -1,5 +1,6 @@
 <view class="container {{darkModeClass}}">
   <view class="login-header">
+    <text class="app-brand {{fontSizeClass}}">盒知岁君</text>
     <text class="app-title {{fontSizeClass}}">社区智慧养老</text>
     <text class="app-subtitle {{fontSizeClass}}">让生活更美好</text>
   </view>
@@ -24,6 +25,28 @@
                data-field="password" 
                bindinput="handleInput"/>
       </view>
+      <view class="login-actions">
+        <!-- 隐私协议 -->
+        <view class="privacy-section">
+          <view class="privacy-checkbox" bindtap="togglePrivacyAgreement">
+            <view class="checkbox {{privacyAgreed ? 'checked' : ''}}">
+              <text wx:if="{{privacyAgreed}}">✓</text>
+            </view>
+            <text class="privacy-text {{fontSizeClass}}">
+              我已阅读并同意
+              <text class="privacy-link" bindtap="viewUserAgreement">《用户协议》</text>
+              和
+              <text class="privacy-link" bindtap="viewPrivacyPolicy">《隐私政策》</text>
+            </text>
+          </view>
+        </view>
+
+        <!-- 微信一键登录 -->
+        <button class="wechat-login-btn-inline" open-type="getUserInfo" bindgetuserinfo="onWechatLogin">
+          <text class="wechat-login-text">微信登录</text>
+        </button>
+      </view>
+
       <button class="submit-btn" bindtap="handleLogin">登录</button>
       <view class="switch-mode">
         <text class="switch-text {{fontSizeClass}}">还没有账号？</text>
@@ -58,12 +81,35 @@
                data-field="confirmPassword" 
                bindinput="handleInput"/>
       </view>
+      <view class="login-actions">
+        <!-- 隐私协议 -->
+        <view class="privacy-section">
+          <view class="privacy-checkbox" bindtap="togglePrivacyAgreement">
+            <view class="checkbox {{privacyAgreed ? 'checked' : ''}}">
+              <text wx:if="{{privacyAgreed}}">✓</text>
+            </view>
+            <text class="privacy-text {{fontSizeClass}}">
+              我已阅读并同意
+              <text class="privacy-link" bindtap="viewUserAgreement">《用户协议》</text>
+              和
+              <text class="privacy-link" bindtap="viewPrivacyPolicy">《隐私政策》</text>
+            </text>
+          </view>
+        </view>
+
+        <!-- 微信一键登录 -->
+        <button class="wechat-login-btn-inline" open-type="getUserInfo" bindgetuserinfo="onWechatLogin">
+          <text class="wechat-login-text">微信登录</text>
+        </button>
+      </view>
+
       <button class="submit-btn" bindtap="handleRegister">注册</button>
       <view class="switch-mode">
         <text class="switch-text {{fontSizeClass}}">已有账号？</text>
         <text class="switch-link {{fontSizeClass}}" bindtap="switchMode">立即登录</text>
       </view>
     </view>
+
   </view>
 </view>
 

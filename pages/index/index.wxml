@@ -1,48 +1,28 @@
 <view class="container {{darkModeClass}}">
-  <view class="header">
-    <text class="title {{fontSizeClass}}">社区智慧养老</text>
-    <text class="subtitle {{fontSizeClass}}">让生活更美好</text>
-  </view>
-
-  <!-- 天气信息 -->
-  <view class="weather-section">
-    <view class="weather-info">
-      <text class="weather-temp {{fontSizeClass}}">{{weather.temperature}}°C</text>
-      <view class="weather-details">
-        <text class="weather-condition {{fontSizeClass}}">{{weather.condition}}</text>
-        <text class="weather-air {{fontSizeClass}}">空气质量：{{weather.airQuality}}</text>
-      </view>
+  <!-- 蓝色顶部标题栏 -->
+  <view class="blue-header">
+    <text class="header-title {{fontSizeClass}}">社区智慧养老服务系统</text>
+    <view class="header-actions">
+      <text class="notification-icon {{hasNotification ? 'has-notification' : ''}}" bindtap="viewNotifications">🔔</text>
+      <text class="user-icon" bindtap="viewUserProfile">👤</text>
     </view>
   </view>
 
-  <!-- 公告栏 -->
-  <view class="announcement-section" wx:if="{{announcements.length > 0}}">
-    <text class="announcement-label {{fontSizeClass}}">📢</text>
-    <swiper class="announcement-swiper" autoplay="{{announcements.length > 1}}" interval="3000" circular>
-      <swiper-item wx:for="{{announcements}}" wx:key="id">
-        <text class="announcement-text {{fontSizeClass}}">{{item.content}}</text>
-      </swiper-item>
-    </swiper>
-  </view>
-
-  <!-- 健康异常提醒 -->
-  <view class="alert-section" wx:if="{{healthAlerts.length > 0}}">
-    <view class="alert-item" wx:for="{{healthAlerts}}" wx:key="index">
-      <text class="alert-icon">⚠️</text>
-      <text class="alert-text {{fontSizeClass}}">{{item.message}}</text>
+  <!-- 搜索栏 - 置顶放置，方便快速搜索 -->
+  <view class="search-bar">
+    <view class="search-input-container">
+      <text class="search-icon">🔍</text>
+      <input class="search-input {{fontSizeClass}}" 
+             placeholder="搜索服务、医生、活动..." 
+             value="{{searchText}}" 
+             bindinput="onSearchInput" 
+             confirm-type="search"/>
+      <text class="clear-icon" wx:if="{{searchText}}" bindtap="clearSearch">×</text>
     </view>
   </view>
-
-  <!-- 提醒 -->
-  <view class="reminder {{showReminder ? 'show' : ''}}" wx:if="{{showReminder}}">
-    <view class="reminder-content">
-      <text class="reminder-text {{fontSizeClass}}">提醒：记得记录今天的健康数据哦</text>
-      <text class="reminder-close" bindtap="closeReminder">×</text>
-    </view>
-  </view>
-
-  <!-- 快捷入口 -->
-  <view class="quick-actions">
+  
+  <!-- 快捷功能区域 - 优先展示 -->
+  <view class="quick-actions" wx:if="{{!showSearchResult}}">
     <text class="section-title {{fontSizeClass}}">快捷功能</text>
     <view class="quick-grid">
       <view class="quick-item" wx:for="{{quickActions}}" wx:key="action"
@@ -52,27 +32,132 @@
       </view>
     </view>
   </view>
-
-  <!-- 紧急呼叫按钮 -->
-  <view class="emergency-section">
-    <button class="emergency-btn" bindtap="showEmergencyContacts">
-      🆘 紧急呼叫
-    </button>
-  </view>
-
-  <!-- 功能菜单 -->
-  <view class="menu-grid">
-    <view class="menu-item" wx:for="{{menuItems}}" wx:key="title" 
-          data-url="{{item.url}}" bindtap="navigateToPage">
-      <view class="menu-icon">
-        <text class="icon-text">{{item.iconText || '📋'}}</text>
+  
+  <!-- 功能菜单区域 -->
+  <view class="menu-section" wx:if="{{!showSearchResult && menuItems && menuItems.length > 0}}">
+    <text class="section-title {{fontSizeClass}}">功能菜单</text>
+    <view class="menu-grid">
+      <view class="menu-item" wx:for="{{menuItems}}" wx:key="title" 
+            data-item="{{item}}" bindtap="navigateToPage">
+        <view class="menu-icon">
+          <text class="icon-text">{{item.iconText || '📋'}}</text>
+        </view>
+        <view class="menu-info">
+          <text class="menu-title {{fontSizeClass}}">{{item.title}}</text>
+          <text class="menu-subtitle {{fontSizeClass}}">{{item.subtitle}}</text>
+        </view>
+        <view class="menu-arrow">›</view>
       </view>
-      <view class="menu-info">
-        <text class="menu-title {{fontSizeClass}}">{{item.title}}</text>
-        <text class="menu-subtitle {{fontSizeClass}}">{{item.subtitle}}</text>
-      </view>
-      <view class="menu-arrow">›</view>
     </view>
   </view>
-</view>
+  
+  <!-- 紧急呼叫按钮 - 突出显示 -->
+  <view class="emergency-section">
+    <view class="emergency-button" bindtap="showEmergencyContacts">
+      <text class="emergency-icon">🆘</text>
+      <text class="emergency-text {{fontSizeClass}}">紧急呼叫</text>
+    </view>
+  </view>
+  
+  <!-- 天气和公告区域 -->
+  <view class="info-section">
+    <!-- 天气信息 -->
+    <view class="weather-section" wx:if="{{weather}}">
+      <text class="weather-icon">☀️</text>
+      <view class="weather-info">
+        <text class="weather-temp {{fontSizeClass}}">{{weather.temperature}}°C</text>
+        <text class="weather-condition {{fontSizeClass}}">{{weather.condition}}</text>
+      </view>
+      <text class="weather-air {{fontSizeClass}}">空气质量: {{weather.airQuality}}</text>
+    </view>
+    
+    <!-- 公告栏 -->
+    <view class="announcement-section" wx:if="{{announcements && announcements.length > 0}}">
+      <text class="announcement-icon">📢</text>
+      <view class="announcement-content">
+        <text class="announcement-text {{fontSizeClass}}" wx:for="{{announcements}}" wx:key="id" 
+              wx:if="{{index === currentAnnouncementIndex || announcements.length === 1}}">
+          {{item.content}}
+        </text>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 健康提醒 -->
+  <view class="reminder-section" wx:if="{{showReminder}}">
+    <view class="reminder-content">
+      <text class="reminder-icon">💡</text>
+      <text class="reminder-text {{fontSizeClass}}">您还未记录今日健康数据，点击记录</text>
+    </view>
+    <text class="reminder-close" bindtap="closeReminder">✕</text>
+  </view>
+  
+  <!-- 健康异常提醒 -->
+  <view class="health-alerts" wx:if="{{healthAlerts && healthAlerts.length > 0}}">
+    <view class="alert-item" wx:for="{{healthAlerts}}" wx:key="index">
+      <text class="alert-icon">⚠️</text>
+      <view class="alert-content">
+        <text class="alert-title {{fontSizeClass}}">{{item.type}}</text>
+        <text class="alert-message {{fontSizeClass}}">{{item.message}}</text>
+      </view>
+    </view>
+  </view>
 
+  <!-- 活动列表区域 -->
+  <view class="activities-section" wx:if="{{!showSearchResult}}">
+    <view class="section-header">
+      <text class="section-title {{fontSizeClass}}">近期活动</text>
+      <text class="view-all {{fontSizeClass}}" bindtap="navigateToActivities">查看全部 ›</text>
+    </view>
+    <view class="activities-list">
+      <view class="activity-item" wx:for="{{activities}}" wx:key="id" bindtap="viewActivityDetail" data-id="{{item.id}}" style="background-color: {{item.backgroundColor || '#fff'}};">
+        <image class="activity-image" src="{{item.image || '/images/default_activity.png'}}"></image>
+        <view class="activity-info">
+          <text class="activity-title {{fontSizeClass}}">{{item.title}}</text>
+          <text class="activity-date {{fontSizeClass}}">{{item.date}}</text>
+          <text class="activity-location {{fontSizeClass}}">{{item.location}}</text>
+          <view class="activity-bottom">
+            <text class="activity-tag {{getTagClass(item.type)}} {{fontSizeClass}}">{{item.type || '文化活动'}}</text>
+            <text class="activity-countdown {{fontSizeClass}}">{{item.countdown || '即将开始'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 社区服务人员区域 -->
+  <view class="staff-section" wx:if="{{!showSearchResult}}">
+    <view class="section-header">
+      <text class="section-title {{fontSizeClass}}">社区服务人员</text>
+      <text class="view-all {{fontSizeClass}}" bindtap="viewAllStaff">全部 ›</text>
+    </view>
+    <view class="staff-list">
+      <view class="staff-item" wx:for="{{staffList}}" wx:key="id" bindtap="viewStaffDetail" data-id="{{item.id}}">
+        <view class="staff-avatar">
+          <text class="avatar-text">{{item.avatar || '👨‍⚕️'}}</text>
+        </view>
+        <text class="staff-name {{fontSizeClass}}">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view wx:if="{{showSearchResult && searchResults.length > 0}}">
+    <text class="section-title {{fontSizeClass}}">搜索结果</text>
+    <view class="search-results">
+      <view class="result-item" wx:for="{{searchResults}}" wx:key="id" bindtap="navigateToPage" data-url="{{item.url}}">
+        <view class="result-icon" style="color: {{item.color}}">{{item.icon}}</view>
+        <view class="result-info">
+          <text class="result-title {{fontSizeClass}}">{{item.title}}</text>
+          <text class="result-desc {{fontSizeClass}}">{{item.description}}</text>
+        </view>
+        <icon class="arrow-icon" type="right" size="24"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无搜索结果提示 -->
+  <view class="no-results" wx:if="{{showSearchResult && filteredItems.length === 0}}">
+    <text class="no-results-text {{fontSizeClass}}">未找到相关内容</text>
+  </view>
+</view>

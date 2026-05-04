@@ -1,7 +1,6 @@
 <view class="container {{darkModeClass}}">
   <view class="page-header">
     <text class="page-title {{fontSizeClass}}">社区通知</text>
-    <button class="add-btn" bindtap="showAddForm">+ 添加通知</button>
   </view>
 
   <view class="notices-list">
@@ -10,83 +9,29 @@
         <view class="notice-title-row">
           <text class="notice-title {{fontSizeClass}}">{{item.title}}</text>
           <view class="notice-actions">
-            <text class="action-btn {{item.favorited ? 'favorited' : ''}}" 
-                  data-id="{{item.id}}" 
-                  bindtap="toggleFavorite">
-              {{item.favorited ? '★' : '☆'}}
-            </text>
             <text class="action-btn {{isSpeaking ? 'speaking' : ''}}" 
                   data-title="{{item.title}}" 
-                  data-summary="{{item.summary}}" 
+                  data-summary="{{item.content}}" 
                   bindtap="speak">
               🔊
             </text>
           </view>
         </view>
-        <text class="notice-date {{fontSizeClass}}">{{item.date}}</text>
+        <text class="notice-date {{fontSizeClass}}">{{formatTime(item.publishTime)}}</text>
       </view>
       
       <view class="notice-content">
-        <image class="notice-image" wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFill" data-url="{{item.image}}" bindtap="previewImage"></image>
-        <text class="notice-summary {{fontSizeClass}}">{{item.summary}}</text>
+        <text class="notice-summary {{fontSizeClass}}">{{item.content}}</text>
       </view>
 
       <view class="notice-footer">
-        <button class="read-more-btn" wx:if="{{item.url}}" data-url="{{item.url}}" bindtap="navigateToArticle">
-          阅读全文
-        </button>
-        <text class="delete-btn" data-id="{{item.id}}" bindtap="deleteNotice">删除</text>
+        <text class="notice-receiver {{fontSizeClass}}">接收人群：{{item.receiver}}</text>
       </view>
     </view>
   </view>
 
   <view class="empty-state" wx:if="{{notices.length === 0}}">
     <text class="empty-text {{fontSizeClass}}">暂无通知</text>
-  </view>
-
-  <!-- 添加通知表单 -->
-  <view class="form-modal" wx:if="{{showAddForm}}" bindtap="closeForm">
-    <view class="form-content" catchtap="">
-      <view class="form-header">
-        <text class="form-title {{fontSizeClass}}">添加通知</text>
-        <text class="form-close" bindtap="closeForm">×</text>
-      </view>
-      <view class="form-body">
-        <view class="form-item">
-          <text class="form-label {{fontSizeClass}}">标题</text>
-          <input class="form-input" type="text" placeholder="请输入通知标题" 
-                 value="{{formData.title}}" 
-                 data-field="title" 
-                 bindinput="handleInput"/>
-        </view>
-        <view class="form-item">
-          <text class="form-label {{fontSizeClass}}">内容</text>
-          <textarea class="form-textarea" placeholder="请输入通知内容" 
-                    value="{{formData.summary}}" 
-                    data-field="summary" 
-                    bindinput="handleInput"
-                    maxlength="500"/>
-        </view>
-        <view class="form-item">
-          <text class="form-label {{fontSizeClass}}">发布时间</text>
-          <input class="form-input" type="text" placeholder="请输入发布时间" 
-                 value="{{formData.date}}" 
-                 data-field="date" 
-                 bindinput="handleInput"/>
-        </view>
-        <view class="form-item">
-          <text class="form-label {{fontSizeClass}}">图片（可选）</text>
-          <view class="image-upload">
-            <image wx:if="{{formData.image}}" class="uploaded-image" src="{{formData.image}}" mode="aspectFill"></image>
-            <button wx:else class="upload-btn" bindtap="chooseImage">选择图片</button>
-          </view>
-        </view>
-      </view>
-      <view class="form-footer">
-        <button class="form-btn cancel" bindtap="closeForm">取消</button>
-        <button class="form-btn submit" bindtap="saveNotice">保存</button>
-      </view>
-    </view>
   </view>
 </view>
 

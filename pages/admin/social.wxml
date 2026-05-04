@@ -1,0 +1,134 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">互动广场活动管理</text>
+    <button class="add-btn" bindtap="showAddActivityForm">添加活动</button>
+  </view>
+
+  <!-- 活动列表 -->
+  <view class="activity-list">
+    <view class="activity-item" wx:for="{{activities}}" wx:key="id">
+      <view class="activity-header">
+        <text class="activity-title {{fontSizeClass}}">{{item.title}}</text>
+        <text class="activity-status {{fontSizeClass}} status-{{item.status}}">
+          {{item.status === 'ongoing' ? '进行中' : item.status === 'upcoming' ? '即将开始' : '已结束'}}
+        </text>
+      </view>
+      <text class="activity-description {{fontSizeClass}}">{{item.description}}</text>
+      <view class="activity-meta">
+        <text class="activity-time {{fontSizeClass}}">时间：{{formatDateTime(item.time)}}</text>
+        <text class="activity-location {{fontSizeClass}}">地点：{{item.location}}</text>
+        <text class="activity-participant {{fontSizeClass}}">参与人数：{{item.currentParticipants || 0}}/{{item.maxParticipants}}</text>
+      </view>
+      <view class="activity-actions">
+        <button class="edit-btn" bindtap="showEditActivityForm" data-activity="{{item}}">编辑</button>
+        <button class="delete-btn" bindtap="showDeleteActivityModal" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加活动表单 -->
+  <view class="form-modal" wx:if="{{showAddForm}}">
+    <view class="modal-mask" bindtap="hideAddActivityForm"></view>
+    <view class="modal-dialog" bindtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title {{fontSizeClass}}">添加互动广场活动</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">活动标题</text>
+          <input class="form-input" type="text" placeholder="请输入活动标题" 
+                 value="{{newActivity.title}}" 
+                 data-field="title" 
+                 bindinput="handleActivityInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">活动描述</text>
+          <textarea class="form-textarea" placeholder="请输入活动描述" 
+                    value="{{newActivity.description}}" 
+                    data-field="description" 
+                    bindinput="handleActivityInput" 
+                    auto-height/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">活动时间</text>
+          <picker mode="datetime" value="{{newActivity.time}}" bindchange="onTimeChange">
+            <view class="picker-select">
+              {{formatDateTime(newActivity.time)}}
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">活动地点</text>
+          <input class="form-input" type="text" placeholder="请输入活动地点" 
+                 value="{{newActivity.location}}" 
+                 data-field="location" 
+                 bindinput="handleActivityInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">最大参与人数</text>
+          <input class="form-input" type="number" placeholder="请输入最大参与人数" 
+                 value="{{newActivity.maxParticipants}}" 
+                 data-field="maxParticipants" 
+                 bindinput="handleActivityInput"/>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hideAddActivityForm">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="addActivity">确认</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑活动表单 -->
+  <view class="form-modal" wx:if="{{showEditForm}}">
+    <view class="modal-mask" bindtap="hideEditActivityForm"></view>
+    <view class="modal-dialog" bindtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title {{fontSizeClass}}">编辑互动广场活动</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">活动标题</text>
+          <input class="form-input" type="text" placeholder="请输入活动标题" 
+                 value="{{editingActivity.title}}" 
+                 data-field="title" 
+                 bindinput="handleActivityInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">活动描述</text>
+          <textarea class="form-textarea" placeholder="请输入活动描述" 
+                    value="{{editingActivity.description}}" 
+                    data-field="description" 
+                    bindinput="handleActivityInput" 
+                    auto-height/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">活动时间</text>
+          <picker mode="datetime" value="{{editingActivity.time}}" bindchange="onEditTimeChange">
+            <view class="picker-select">
+              {{formatDateTime(editingActivity.time)}}
+            </view>
+          </picker>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">活动地点</text>
+          <input class="form-input" type="text" placeholder="请输入活动地点" 
+                 value="{{editingActivity.location}}" 
+                 data-field="location" 
+                 bindinput="handleActivityInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">最大参与人数</text>
+          <input class="form-input" type="number" placeholder="请输入最大参与人数" 
+                 value="{{editingActivity.maxParticipants}}" 
+                 data-field="maxParticipants" 
+                 bindinput="handleActivityInput"/>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hideEditActivityForm">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="editActivity">确认</button>
+      </view>
+    </view>
+  </view>
+</view>

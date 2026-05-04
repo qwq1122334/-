@@ -1,0 +1,74 @@
+<view class="container {{darkModeClass}}">
+  <view class="login-header">
+    <text class="app-title {{fontSizeClass}}">管理员登录</text>
+    <text class="app-subtitle {{fontSizeClass}}">社区智慧养老管理系统</text>
+  </view>
+
+  <view class="login-content">
+    <!-- 管理员登录表单 -->
+    <view class="form-container">
+      <view class="admin-badge">管理员专属</view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">管理员账号</text>
+        <input class="form-input" type="text" placeholder="请输入管理员账号" 
+               value="{{adminForm.username}}" 
+               data-field="username" 
+               bindinput="handleInput"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">管理员密码</text>
+        <input class="form-input" type="password" placeholder="请输入管理员密码" 
+               value="{{adminForm.password}}" 
+               data-field="password" 
+               bindinput="handleInput"/>
+      </view>
+      <button class="submit-btn" bindtap="handleAdminLogin">登录</button>
+      <view class="forgot-password">
+        <text class="forgot-link {{fontSizeClass}}" bindtap="showForgotPasswordForm">忘记密码？</text>
+      </view>
+      <view class="back-to-user">
+        <text class="back-link {{fontSizeClass}}" bindtap="backToUserLogin">返回用户登录</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 忘记密码表单 -->
+  <view class="forgot-password-modal" wx:if="{{showForgotPasswordForm}}">
+    <view class="modal-mask" bindtap="hideForgotPasswordForm"></view>
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title {{fontSizeClass}}">密码找回</text>
+        <text class="modal-close" bindtap="hideForgotPasswordForm">×</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item" wx:if="{{step === 1}}">
+          <text class="form-label {{fontSizeClass}}">管理员账号</text>
+          <input class="form-input" type="text" placeholder="请输入管理员账号" 
+                 value="{{forgotPasswordForm.username}}" 
+                 data-field="username" 
+                 bindinput="handleForgotPasswordInput"/>
+        </view>
+        
+        <view class="form-item" wx:if="{{step === 2 && isSuperAdmin}}">
+          <text class="form-label {{fontSizeClass}}">验证问题：您的小学是？</text>
+          <input class="form-input" type="text" placeholder="请输入您的小学名称" 
+                 value="{{forgotPasswordForm.answer}}" 
+                 data-field="answer" 
+                 bindinput="handleForgotPasswordInput"/>
+        </view>
+        
+        <view class="form-item" wx:if="{{step === 2 && !isSuperAdmin}}">
+          <text class="form-label {{fontSizeClass}}">联系超级管理员</text>
+          <text class="contact-info {{fontSizeClass}}">请联系超级管理员重置密码</text>
+          <text class="super-admin-contact {{fontSizeClass}}">超级管理员联系方式：{{superAdminContact || '18012345678'}}</text>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideForgotPasswordForm">取消</button>
+        <button class="confirm-btn" bindtap="{{step === 1 ? 'checkAdminAccount' : 'verifyAnswer'}}">
+          {{step === 1 ? '下一步' : '确认'}}
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

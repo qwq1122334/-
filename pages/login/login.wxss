@@ -17,9 +17,18 @@
   margin-bottom: 80rpx;
 }
 
+.app-brand {
+  display: block;
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 20rpx;
+  text-shadow: 0 4rpx 8rpx rgba(0, 0, 0, 0.3);
+}
+
 .app-title {
   display: block;
-  font-size: 56rpx;
+  font-size: 48rpx;
   font-weight: bold;
   color: #ffffff;
   margin-bottom: 20rpx;
@@ -127,6 +136,91 @@
   color: #667eea;
   margin-left: 10rpx;
   text-decoration: underline;
+}
+
+/* 登录操作区域 */
+.login-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20rpx;
+  padding: 10rpx 0;
+  flex-wrap: wrap;
+}
+
+/* 隐私协议区域 */
+.privacy-section {
+  flex: 1;
+  min-width: 280rpx;
+}
+
+.privacy-checkbox {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox {
+  width: 32rpx;
+  height: 32rpx;
+  border: 2rpx solid #667eea;
+  border-radius: 6rpx;
+  margin-right: 15rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  flex-shrink: 0;
+}
+
+.checkbox.checked {
+  background-color: #667eea;
+}
+
+.checkbox text {
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.privacy-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.5;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dark-mode .privacy-text {
+  color: #ccc;
+}
+
+.privacy-link {
+  color: #667eea;
+  text-decoration: underline;
+}
+
+/* 微信登录按钮（行内） */
+.wechat-login-btn-inline {
+  background-color: #07C160;
+  color: #fff;
+  border-radius: 8rpx;
+  padding: 15rpx 25rpx;
+  font-size: 24rpx;
+  margin-left: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150rpx;
+}
+
+.wechat-login-btn-inline::after {
+  border: none;
+}
+
+.dark-mode .wechat-login-btn-inline {
+  background-color: #059748;
 }
 
 /* 字体大小设置 */

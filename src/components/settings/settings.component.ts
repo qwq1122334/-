@@ -1,27 +1,30 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+// 微信小程序设置组件
 import { SettingsService } from '../../services/settings.service';
 
-type FontSize = 'default' | 'large' | 'extra-large';
+export type FontSize = 'default' | 'large' | 'extra-large';
 
-@Component({
-  selector: 'app-settings',
-  templateUrl: './settings.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule]
-})
 export class SettingsComponent {
-  settingsService = inject(SettingsService);
+  private settingsService: SettingsService;
 
-  get darkMode() {
+  constructor() {
+    // 直接实例化服务
+    this.settingsService = new SettingsService();
+  }
+
+  // 微信小程序页面初始化方法
+  onLoad() {
+    // 页面加载时的逻辑
+  }
+
+  get darkMode(): boolean {
     return this.settingsService.darkMode;
   }
   
-  get fontSize() {
+  get fontSize(): FontSize {
     return this.settingsService.fontSize;
   }
   
-  get textToSpeech() {
+  get textToSpeech(): boolean {
     return this.settingsService.textToSpeech;
   }
 

@@ -1,0 +1,57 @@
+<view class="container {{darkModeClass}}">
+  <!-- 管理员头部 -->
+  <view class="admin-header">
+    <view class="header-left">
+      <text class="admin-title {{fontSizeClass}}">管理后台</text>
+    </view>
+    <view class="header-right">
+      <text class="admin-info {{fontSizeClass}}">欢迎，{{currentAdmin.nickname}}</text>
+      <text class="role-badge {{currentAdmin.role === 'super' ? 'super-role' : 'normal-role'}}">
+        {{currentAdmin.role === 'super' ? '超级管理员' : '普通管理员'}}
+      </text>
+      <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+    </view>
+  </view>
+
+  <!-- 管理员功能列表 -->
+  <view class="admin-menu">
+    <view class="menu-title {{fontSizeClass}}">管理功能</view>
+    <view class="menu-grid">
+      <!-- 社区通知管理 -->
+      <view class="menu-item" bindtap="navigateToNotices">
+        <view class="menu-icon notices-icon"></view>
+        <text class="menu-text {{fontSizeClass}}">社区通知管理</text>
+      </view>
+      
+      <!-- 兴趣小组管理 -->
+      <view class="menu-item" bindtap="navigateToHobbies">
+        <view class="menu-icon hobbies-icon"></view>
+        <text class="menu-text {{fontSizeClass}}">兴趣小组管理</text>
+      </view>
+      
+      <!-- 互动广场活动管理 -->
+      <view class="menu-item" bindtap="navigateToSocial">
+        <view class="menu-icon social-icon"></view>
+        <text class="menu-text {{fontSizeClass}}">互动广场管理</text>
+      </view>
+      
+      <!-- 管理员管理（仅超级管理员可见） -->
+      <view class="menu-item" bindtap="navigateToAdminManage" wx:if="{{currentAdmin.role === 'super'}}">
+        <view class="menu-icon admin-manage-icon"></view>
+        <text class="menu-text {{fontSizeClass}}">管理员管理</text>
+      </view>
+      
+      <!-- 社区服务人员管理 -->
+      <view class="menu-item" bindtap="navigateToStaffManage">
+        <view class="menu-icon staff-icon"></view>
+        <text class="menu-text {{fontSizeClass}}">社区服务人员管理</text>
+      </view>
+      
+      <!-- 超级管理员设置（仅超级管理员可见） -->
+      <view class="menu-item" bindtap="navigateToSuperSettings" wx:if="{{currentAdmin.role === 'super'}}">
+        <view class="menu-icon super-settings-icon"></view>
+        <text class="menu-text {{fontSizeClass}}">超级管理员设置</text>
+      </view>
+    </view>
+  </view>
+</view>

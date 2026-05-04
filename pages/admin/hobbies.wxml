@@ -1,0 +1,131 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">兴趣小组管理</text>
+    <button class="add-btn" bindtap="showAddHobbyForm">添加小组</button>
+  </view>
+
+  <!-- 兴趣小组列表 -->
+  <view class="hobby-list">
+    <view class="hobby-item" wx:for="{{hobbies}}" wx:key="id">
+      <view class="hobby-header">
+        <text class="hobby-name {{fontSizeClass}}">{{item.name}}</text>
+        <text class="hobby-member-count {{fontSizeClass}}">{{item.memberCount || 0}} 人</text>
+      </view>
+      <text class="hobby-description {{fontSizeClass}}">{{item.description}}</text>
+      <view class="hobby-meta">
+        <text class="hobby-leader {{fontSizeClass}}">负责人：{{item.leader}}</text>
+        <text class="hobby-leader-phone {{fontSizeClass}}">联系电话：{{item.leaderPhone || '未填写'}}</text>
+        <text class="hobby-contact {{fontSizeClass}}">小组联系方式：{{item.contact || '未填写'}}</text>
+        <text class="hobby-created {{fontSizeClass}}">创建时间：{{formatTime(item.createdTime)}}</text>
+      </view>
+      <view class="hobby-actions">
+        <button class="edit-btn" bindtap="showEditHobbyForm" data-hobby="{{item}}">编辑</button>
+        <button class="delete-btn" bindtap="showDeleteHobbyModal" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加兴趣小组表单 -->
+  <view class="form-modal" wx:if="{{showAddForm}}">
+    <view class="modal-mask" bindtap="hideAddHobbyForm"></view>
+    <view class="modal-dialog" bindtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title {{fontSizeClass}}">添加兴趣小组</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">小组名称</text>
+          <input class="form-input" type="text" placeholder="请输入兴趣小组名称" 
+                 value="{{newHobby.name}}" 
+                 data-field="name" 
+                 bindinput="handleHobbyInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">小组描述</text>
+          <textarea class="form-textarea" placeholder="请输入兴趣小组描述" 
+                    value="{{newHobby.description}}" 
+                    data-field="description" 
+                    bindinput="handleHobbyInput" 
+                    auto-height/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">负责人</text>
+          <input class="form-input" type="text" placeholder="请输入负责人姓名" 
+                 value="{{newHobby.leader}}" 
+                 data-field="leader" 
+                 bindinput="handleHobbyInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">负责人联系电话</text>
+          <input class="form-input" type="number" placeholder="请输入负责人联系电话" 
+                 value="{{newHobby.leaderPhone}}" 
+                 data-field="leaderPhone" 
+                 bindinput="handleHobbyInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">小组联系方式</text>
+          <input class="form-input" type="text" placeholder="请输入小组联系方式（如微信群号）" 
+                 value="{{newHobby.contact}}" 
+                 data-field="contact" 
+                 bindinput="handleHobbyInput"/>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hideAddHobbyForm">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="addHobby">确认</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑兴趣小组表单 -->
+  <view class="form-modal" wx:if="{{showEditForm}}">
+    <view class="modal-mask" bindtap="hideEditHobbyForm"></view>
+    <view class="modal-dialog" bindtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title {{fontSizeClass}}">编辑兴趣小组</text>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">小组名称</text>
+          <input class="form-input" type="text" placeholder="请输入兴趣小组名称" 
+                 value="{{editingHobby.name}}" 
+                 data-field="name" 
+                 bindinput="handleHobbyInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">小组描述</text>
+          <textarea class="form-textarea" placeholder="请输入兴趣小组描述" 
+                    value="{{editingHobby.description}}" 
+                    data-field="description" 
+                    bindinput="handleHobbyInput" 
+                    auto-height/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">负责人</text>
+          <input class="form-input" type="text" placeholder="请输入负责人姓名" 
+                 value="{{editingHobby.leader}}" 
+                 data-field="leader" 
+                 bindinput="handleHobbyInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">负责人联系电话</text>
+          <input class="form-input" type="number" placeholder="请输入负责人联系电话" 
+                 value="{{editingHobby.leaderPhone}}" 
+                 data-field="leaderPhone" 
+                 bindinput="handleHobbyInput"/>
+        </view>
+        <view class="form-item">
+          <text class="form-label {{fontSizeClass}}">小组联系方式</text>
+          <input class="form-input" type="text" placeholder="请输入小组联系方式（如微信群号）" 
+                 value="{{editingHobby.contact}}" 
+                 data-field="contact" 
+                 bindinput="handleHobbyInput"/>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="modal-btn cancel-btn" bindtap="hideEditHobbyForm">取消</button>
+        <button class="modal-btn confirm-btn" bindtap="editHobby">确认</button>
+      </view>
+    </view>
+  </view>
+</view>

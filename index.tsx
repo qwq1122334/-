@@ -1,19 +1,3 @@
 
-import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter, withHashLocation } from '@angular/router';
-import { provideZonelessChangeDetection } from '@angular/core';
-import { importProvidersFrom } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-
-import { AppComponent } from './src/app.component';
-import { APP_ROUTES } from './src/app.routes';
-
-bootstrapApplication(AppComponent, {
-  providers: [
-    provideZonelessChangeDetection(),
-    provideRouter(APP_ROUTES, withHashLocation()),
-    importProvidersFrom(ReactiveFormsModule)
-  ],
-}).catch((err) => console.error(err));
-
-// AI Studio always uses an `index.tsx` file for all project types.
+// 微信小程序入口文件
+// 微信小程序通常使用app.js作为入口，此文件保留为兼容性

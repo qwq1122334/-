@@ -1,0 +1,24 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">社区服务人员</text>
+  </view>
+
+  <!-- 服务人员列表 -->
+  <view class="staff-list">
+    <view class="staff-item" wx:for="{{staffList}}" wx:key="id">
+      <view class="staff-avatar-container">
+        <view class="staff-avatar">{{item.avatar || '👤'}}</view>
+      </view>
+      <view class="staff-content">
+        <text class="staff-name {{fontSizeClass}}">{{item.name}}</text>
+        <text class="staff-role {{fontSizeClass}}">{{item.role}}</text>
+        <text class="staff-description {{fontSizeClass}}">{{item.description || (item.role + '，为社区老年人提供专业服务')}}</text>
+        <text class="staff-phone {{fontSizeClass}}">联系电话：{{item.phone}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{staffList.length === 0}}">
+    <text class="empty-text {{fontSizeClass}}">暂无服务人员</text>
+  </view>
+</view>

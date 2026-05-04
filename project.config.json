@@ -1,35 +1,38 @@
 {
-  "description": "项目配置文件。",
   "setting": {
-    "urlCheck": true,
     "es6": true,
-    "enhance": true,
     "postcss": true,
-    "preloadBackgroundData": false,
     "minified": true,
-    "newFeature": true,
-    "coverView": true,
-    "nodeModules": false,
-    "autoAudits": false,
-    "showShadowRootInWxmlPanel": true,
-    "scopeDataCheck": false,
-    "checkInvalidKey": true,
-    "checkSiteMap": true,
-    "uploadWithSourceMap": true,
-    "compileHotReLoad": false,
+    "uglifyFileName": false,
+    "enhance": true,
+    "packNpmRelationList": [],
     "babelSetting": {
       "ignore": [],
       "disablePlugins": [],
       "outputPath": ""
     },
-    "useCompilerModule": false,
-    "userConfirmedUseCompilerModuleSwitch": false
+    "useCompilerPlugins": false,
+    "compileWorklet": false,
+    "uploadWithSourceMap": true,
+    "packNpmManually": false,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true
   },
   "compileType": "miniprogram",
-  "libVersion": "2.20.0",
-  "appid": "touristappid",
-  "projectname": "社区智慧养老",
-  "simulatorType": "wechat",
   "simulatorPluginLibVersion": {},
-  "condition": {}
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "appid": "wx1ce9e33c54097527",
+  "editorSetting": {},
+  "libVersion": "3.15.0",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "cloudbaseRoot": "cloudfunctions/",
+  "isGameTourist": false
 }

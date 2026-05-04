@@ -1,0 +1,271 @@
+<!-- social.wxml -->
+<view class="social-container">
+  <!-- 测试按钮 - 用于开发调试 -->
+  <view class="test-tools" style="padding: 10px; text-align: center;">
+    <button type="warn" size="mini" bindtap="clearTestData">清除测试数据</button>
+  </view>
+
+  <!-- 顶部标签切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'friends' ? 'active' : ''}}" bindtap="switchTab" data-tab="friends">
+      亲友连线
+    </view>
+    <view class="tab-item {{currentTab === 'activities' ? 'active' : ''}}" bindtap="switchTab" data-tab="activities">
+      互动广场
+    </view>
+  </view>
+
+  <!-- 亲友连线内容 -->
+  <view class="tab-content" wx:if="{{currentTab === 'friends'}}">
+    <!-- 添加亲友按钮 -->
+    <view class="add-friend-btn" bindtap="showAddFriendModal">
+      <image src="/images/add-icon.svg" class="add-icon"></image>
+      <text>添加亲友</text>
+    </view>
+
+    <!-- 亲友列表 -->
+    <view class="friends-list">
+      <view wx:if="{{friendsList.length > 0}}">
+        <view class="friend-item" wx:for="{{friendsList}}" wx:key="id">
+          <image src="{{item.avatar}}" class="friend-avatar" mode="aspectFill"></image>
+          <view class="friend-info">
+            <view class="friend-name">{{item.name}}</view>
+            <view class="friend-relation">{{item.relation}}</view>
+            <view class="friend-contact">最近联系: {{item.lastContact}}</view>
+          </view>
+          <view class="friend-actions">
+              <button class="action-btn" size="mini" type="primary" bindtap="viewFriendDynamics" data-id="{{item.id}}">查看动态</button>
+              <button class="action-btn edit-btn" size="mini" type="default" bindtap="editFriend" data-id="{{item.id}}">修改</button>
+              <button class="action-btn delete-btn" size="mini" type="warn" bindtap="deleteFriend" data-id="{{item.id}}">删除</button>
+            </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">
+        <text class="empty-icon">👥</text>
+        <view class="empty-text">暂无亲友，点击添加亲友按钮开始添加</view>
+      </view>
+    </view>
+
+
+
+    <!-- 动态分享区域 -->
+      <view class="dynamic-section">
+        <view class="section-title">{{isEditing ? '修改动态' : '分享动态'}}</view>
+        <view class="dynamic-input-area">
+          <textarea 
+            placeholder="分享您的生活点滴..." 
+            value="{{dynamicContent}}" 
+            bindinput="onDynamicInput"
+            class="dynamic-textarea"
+          ></textarea>
+          <view wx:if="{{isEditing}}">
+            <button class="save-btn" bindtap="saveEditDynamic">保存修改</button>
+            <button class="cancel-btn" bindtap="cancelEditDynamic">取消</button>
+          </view>
+          <button wx:else class="share-btn" bindtap="shareDynamic">发布动态</button>
+        </view>
+      
+      <!-- 用户动态列表 -->
+      <view class="dynamics-list" wx:if="{{userDynamics.length > 0}}">
+        <view class="list-title">我的动态</view>
+        <view class="dynamic-item" wx:for="{{userDynamics}}" wx:key="id">
+          <view class="dynamic-header">
+            <image src="/images/avatar1.svg" class="user-avatar" mode="aspectFill"></image>
+            <view class="dynamic-meta">
+              <view class="user-name">我的分享</view>
+              <view class="dynamic-time">{{item.createTime}}</view>
+            </view>
+          </view>
+          <view class="dynamic-content">
+            {{item.content}}
+          </view>
+          <view class="dynamic-actions">
+            <view class="action-item" bindtap="toggleLike" data-id="{{item.id}}">
+              <text class="action-icon {{item.liked ? 'liked' : ''}}">👍</text>
+              <text class="action-count">{{item.likes}}</text>
+            </view>
+            <view class="action-item" bindtap="viewComments" data-id="{{item.id}}">
+              <text class="action-icon">💬</text>
+              <text class="action-count">{{item.commentCount || 0}}</text>
+            </view>
+            <view class="action-item comment-btn" bindtap="showCommentInput" data-id="{{item.id}}">
+              <text>评论</text>
+            </view>
+          </view>
+          <view class="dynamic-manage-actions">
+            <button class="edit-btn" size="mini" bindtap="startEditDynamic" data-id="{{item.id}}">修改</button>
+            <button class="delete-btn" size="mini" type="warn" bindtap="deleteDynamic" data-id="{{item.id}}">删除</button>
+          </view>
+        </view>
+      </view>
+      
+      <view class="empty-state" wx:if="{{userDynamics.length === 0 && dynamicContent === ''}}">
+        <text class="empty-icon">📝</text>
+        <view class="empty-text">暂无动态，分享您的生活点滴吧</view>
+      </view>
+    </view>
+  </view>
+
+
+
+
+  <!-- 互动广场内容 -->
+  <view class="tab-content" wx:if="{{currentTab === 'activities'}}">
+    <view class="activities-list">
+      <view wx:if="{{activities.length > 0}}">
+        <view class="activity-item" wx:for="{{activities}}" wx:key="id" bindtap="viewActivityDetail" data-id="{{item.id}}">
+          <image src="{{item.image}}" class="activity-image" mode="aspectFill"></image>
+          <view class="activity-info">
+            <view class="activity-title">{{item.title}}</view>
+            <view class="activity-organizer">主办方: {{item.organizer}}</view>
+            <view class="activity-date">时间: {{item.date}}</view>
+            <view class="activity-location">地点: {{item.location}}</view>
+            <view class="activity-participants">已报名: {{item.participants}}人</view>
+          </view>
+          <button class="signup-btn" catchtap="signupForActivity" data-id="{{item.id}}">
+          {{registeredActivities.includes(item.id) ? '已报名' : '一键报名'}}
+        </button>
+        </view>
+      </view>
+      <view class="empty-state" wx:else>
+        <text class="empty-icon">🎪</text>
+        <view class="empty-text">暂无可参与的活动，敬请期待</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加/编辑亲友弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddFriendModal}}" bindtap="closeAddFriendModal"></view>
+  <view class="modal-content" wx:if="{{showAddFriendModal}}">
+    <view class="modal-title">{{isEditingFriend ? '修改亲友' : '添加亲友'}}</view>
+    <view class="modal-body">
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input class="form-input" value="{{newFriendName}}" bindinput="onNameInput" placeholder="请输入姓名" maxlength="10" bindfocus="onInputFocus" bindblur="onInputBlur" data-field="name"></input>
+        <view class="error-message" wx:if="{{errors.name}}">
+          <text class="error-icon">⚠️</text>
+          <text>{{errors.name}}</text>
+        </view>
+      </view>
+      <view class="form-item">
+        <text class="form-label">关系</text>
+        <input class="form-input" value="{{newFriendRelation}}" bindinput="onRelationInput" placeholder="如：子女、配偶、好友等" maxlength="20" bindfocus="onInputFocus" bindblur="onInputBlur" data-field="relation"></input>
+        <view class="error-message" wx:if="{{errors.relation}}">
+          <text class="error-icon">⚠️</text>
+          <text>{{errors.relation}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeAddFriendModal">取消</button>
+      <button class="confirm-btn" bindtap="addFriend" disabled="{{!newFriendName || !newFriendRelation}}">{{isEditingFriend ? '修改' : '添加'}}</button>
+    </view>
+  </view>
+
+  <!-- 活动详情弹窗 -->
+  <view class="modal-mask" wx:if="{{showActivityDetail}}" bindtap="closeActivityDetail"></view>
+  <view class="modal-content activity-detail-modal" wx:if="{{showActivityDetail}}">
+    <view class="modal-title">活动详情</view>
+    <view class="modal-body">
+      <image src="{{currentActivity.image}}" class="detail-image" mode="aspectFill"></image>
+      <view class="detail-info">
+        <view class="detail-title">{{currentActivity.title}}</view>
+        <view class="detail-item">
+          <text class="detail-label">主办方:</text>
+          <text class="detail-value">{{currentActivity.organizer}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">活动时间:</text>
+          <text class="detail-value">{{currentActivity.date}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">活动地点:</text>
+          <text class="detail-value">{{currentActivity.location}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">报名人数:</text>
+          <text class="detail-value">{{currentActivity.participants}}人</text>
+        </view>
+        <view class="detail-description">
+          <text class="detail-label">活动介绍:</text>
+          <text class="detail-text">
+            欢迎参加本活动！在这里您可以结交志同道合的朋友，一起分享生活乐趣。活动将有专业老师指导，全程免费，期待您的参与！
+          </text>
+        </view>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="cancel-btn" bindtap="closeActivityDetail">关闭</button>
+      <button class="confirm-btn signup-detail-btn" catchtap="signupForActivity" data-id="{{currentActivity.id}}">
+        {{registeredActivities.includes(currentActivity.id) ? '已报名' : '一键报名'}}
+      </button>
+    </view>
+  </view>
+  
+  <!-- 评论输入弹窗 -->
+  <view class="comment-modal" wx:if="{{showCommentModal}}">
+    <view class="comment-content">
+      <view class="comment-title">发表评论</view>
+      <textarea 
+        placeholder="请输入评论内容..." 
+        value="{{commentContent}}" 
+        bindinput="onCommentInput"
+        class="comment-textarea"
+        auto-height
+      ></textarea>
+      <view class="comment-buttons">
+        <button class="cancel-btn" bindtap="closeCommentModal">取消</button>
+        <button class="confirm-btn" bindtap="submitComment">发送</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 评论详情弹窗 -->
+  <view class="comments-modal" wx:if="{{showCommentsModal}}">
+    <view class="comments-content">
+      <view class="comments-header">
+        <view class="comments-title">评论列表</view>
+        <view class="close-btn" bindtap="closeCommentsModal">×</view>
+      </view>
+      <view class="comments-body">
+        <!-- 优化评论列表渲染逻辑 -->
+        <view>
+          <block wx:if="{{currentDynamic && currentDynamic.comments && Array.isArray(currentDynamic.comments)}}">
+            <block wx:if="{{currentDynamic.comments.length > 0}}">
+              <view wx:for="{{currentDynamic.comments}}" wx:key="id" class="comment-item">
+                <view class="comment-author">我</view>
+                <!-- 确保评论内容正确显示 -->
+                <view class="comment-text">{{item.content}}</view>
+                <view class="comment-time">{{item.createTime}}</view>
+                <view class="comment-actions">
+                  <view class="comment-edit-btn" bindtap="editComment" data-comment-id="{{item.id}}" data-dynamic-id="{{currentDynamic.id}}">修改</view>
+                  <view class="comment-delete-btn" bindtap="deleteComment" data-comment-id="{{item.id}}" data-dynamic-id="{{currentDynamic.id}}">删除</view>
+                </view>
+              </view>
+            </block>
+            <block wx:else>
+              <view class="no-comments">暂无评论</view>
+            </block>
+          </block>
+          <block wx:else>
+            <view class="no-comments">暂无评论数据</view>
+          </block>
+        </view>
+        <!-- 显示评论数量 -->
+        <view class="comments-count">
+          共{{currentDynamic && currentDynamic.commentCount ? currentDynamic.commentCount : 0}}条评论
+        </view>
+      </view>
+      <view class="comments-footer">
+        <textarea 
+          placeholder="发表评论..." 
+          value="{{commentContent}}" 
+          bindinput="onCommentInput"
+          class="comment-input"
+          auto-height
+        ></textarea>
+        <button class="send-btn" bindtap="submitComment">发送</button>
+      </view>
+    </view>
+  </view>
+</view>

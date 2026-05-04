@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+  <rect width="600" height="300" fill="#f0f9ff"/>
+  <circle cx="300" cy="150" r="100" fill="#1aad19" opacity="0.1"/>
+  <path d="M300 50 L300 250 M300 150 C300 100 350 75 350 150 C350 225 300 200 300 150 C300 100 250 75 250 150 C250 225 300 200 300 150" stroke="#1aad19" stroke-width="8" fill="none"/>
+  <text x="300" y="280" font-family="Arial" font-size="36" text-anchor="middle" fill="#333">太极养生课</text>
+</svg>

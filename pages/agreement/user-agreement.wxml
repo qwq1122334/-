@@ -1,0 +1,65 @@
+<view class="container">
+  <view class="agreement-content">
+    <view class="agreement-title">用户协议</view>
+    <view class="agreement-section">
+      <view class="section-title">一、协议范围</view>
+      <view class="section-content">
+        1.1 本协议是您与盒知岁君小程序（以下简称"本小程序"）之间关于使用本小程序服务所订立的协议。
+        1.2 本小程序是由我们开发的社区智慧养老服务平台，旨在为社区老年人提供便捷的服务。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">二、账号注册与使用</view>
+      <view class="section-content">
+        2.1 您在使用本小程序服务前需要注册账号。注册账号时，您需要提供真实、准确、完整的个人信息。
+        2.2 您应当妥善保管账号和密码，对账号下的所有行为承担法律责任。
+        2.3 如发现账号被盗或存在安全风险，应立即通知我们。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">三、服务内容</view>
+      <view class="section-content">
+        3.1 本小程序提供的服务包括但不限于：社区通知查看、兴趣小组浏览、互动广场活动参与、社区服务人员查询、健康数据记录等。
+        3.2 我们有权根据实际情况调整服务内容，并通过公告方式通知用户。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">四、用户行为规范</view>
+      <view class="section-content">
+        4.1 您在使用本小程序服务时，应当遵守法律法规，尊重社会公德。
+        4.2 不得利用本小程序从事违法违规活动，不得发布违法信息。
+        4.3 不得干扰本小程序的正常运行，不得攻击本小程序的服务器。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">五、知识产权</view>
+      <view class="section-content">
+        5.1 本小程序的所有内容，包括但不限于文字、图片、音频、视频、软件、程序、代码等，均受知识产权保护。
+        5.2 未经我们书面许可，任何人不得擅自使用、复制、修改、传播本小程序的内容。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">六、免责声明</view>
+      <view class="section-content">
+        6.1 本小程序提供的健康数据记录功能仅供参考，不能替代专业医疗建议。
+        6.2 紧急呼叫功能仅作为辅助工具，紧急情况请及时拨打120或联系专业救援机构。
+        6.3 因不可抗力导致的服务中断，我们不承担责任。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">七、协议修改</view>
+      <view class="section-content">
+        7.1 我们有权根据法律法规的变化或业务发展的需要，修改本协议。
+        7.2 修改后的协议将在本小程序公布，您继续使用本小程序服务即视为接受修改后的协议。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">八、其他</view>
+      <view class="section-content">
+        8.1 本协议的订立、执行和解释均适用中华人民共和国法律。
+        8.2 如本协议的任何条款被认定为无效或不可执行，不影响其他条款的效力。
+      </view>
+    </view>
+    <view class="agreement-date">生效日期：2024年1月1日</view>
+  </view>
+</view>

@@ -1,0 +1,2 @@
+/* pages/agreement/privacy-policy.wxss */
+@import "./user-agreement.wxss";

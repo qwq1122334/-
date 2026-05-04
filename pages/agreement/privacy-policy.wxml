@@ -1,0 +1,95 @@
+<view class="container">
+  <view class="agreement-content">
+    <view class="agreement-title">隐私政策</view>
+    <view class="agreement-section">
+      <view class="section-title">一、引言</view>
+      <view class="section-content">
+        1.1 盒知岁君小程序（以下简称"我们"）非常重视用户的隐私保护。本隐私政策说明我们如何收集、使用、存储和保护您的个人信息。
+        1.2 请您在使用我们的服务前，仔细阅读本隐私政策。一旦您开始使用我们的服务，即表示您同意本隐私政策的全部内容。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">二、信息收集</view>
+      <view class="section-content">
+        2.1 我们收集的信息包括：
+        • 账号信息：用户名、密码等
+        • 个人资料：昵称、头像等
+        • 健康数据：血压、血糖等健康记录数据
+        • 设备信息：设备型号、操作系统版本等
+        • 使用信息：您使用我们服务时的操作记录
+        2.2 我们收集信息的方式：
+        • 您主动提供的信息
+        • 您使用服务时系统自动收集的信息
+        • 经您授权从第三方获取的信息
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">三、信息使用</view>
+      <view class="section-content">
+        3.1 我们使用您的信息用于：
+        • 提供、维护和改进我们的服务
+        • 向您发送服务通知和提醒
+        • 响应您的请求和反馈
+        • 进行数据分析和研究，改善用户体验
+        • 保护我们的合法权益
+        3.2 我们不会将您的个人信息用于本隐私政策未载明的其他用途。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">四、信息共享</view>
+      <view class="section-content">
+        4.1 我们不会向第三方出售您的个人信息。
+        4.2 在以下情况下，我们可能会共享您的信息：
+        • 获得您的明确同意
+        • 应法律法规要求
+        • 保护我们的合法权益
+        • 与关联公司共享，但仅限于本隐私政策所述目的
+        4.3 我们会要求接收方按照本隐私政策的规定处理您的信息。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">五、信息存储与安全</view>
+      <view class="section-content">
+        5.1 您的信息存储在安全的服务器上，我们采取合理的安全措施保护您的信息。
+        5.2 我们使用加密技术保护敏感数据的传输和存储。
+        5.3 尽管我们采取了安全措施，但互联网传输无法保证绝对安全，请您理解。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">六、您的权利</view>
+      <view class="section-content">
+        6.1 您有权：
+        • 访问您的个人信息
+        • 更正不准确的个人信息
+        • 删除您的个人信息
+        • 撤回您的授权同意
+        • 注销您的账号
+        6.2 如需行使上述权利，请通过本小程序提供的功能或联系我们。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">七、未成年人保护</view>
+      <view class="section-content">
+        7.1 我们非常重视未成年人的个人信息保护。
+        7.2 如果您是未成年人，请在监护人的指导下使用我们的服务。
+        7.3 我们不会故意收集未成年人的个人信息，除非获得监护人的同意。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">八、政策更新</view>
+      <view class="section-content">
+        8.1 我们可能会根据法律法规的变化或业务发展的需要，更新本隐私政策。
+        8.2 更新后的隐私政策将在本小程序公布，您继续使用我们的服务即视为接受更新后的政策。
+      </view>
+    </view>
+    <view class="agreement-section">
+      <view class="section-title">九、联系我们</view>
+      <view class="section-content">
+        9.1 如果您对本隐私政策有任何疑问，请通过以下方式联系我们：
+        • 客服电话：15594152136
+        • 电子邮箱：support@example.com
+      </view>
+    </view>
+    <view class="agreement-date">生效日期：2024年1月1日</view>
+  </view>
+</view>

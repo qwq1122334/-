@@ -97,7 +97,7 @@
     <view class="setting-section">
       <view class="about-section">
         <text class="app-name {{fontSizeClass}}">社区智慧养老</text>
-        <text class="app-version {{fontSizeClass}}">版本 1.0.0</text>
+        <text class="app-version {{fontSizeClass}}" bindtap="onVersionTap">版本 1.0.0</text>
         <text class="app-desc {{fontSizeClass}}">为社区老年人提供便捷的智慧养老服务</text>
       </view>
     </view>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+  <rect width="600" height="300" fill="#fff3e0"/>
+  <circle cx="300" cy="150" r="80" fill="#8d6e63" opacity="0.1"/>
+  <circle cx="300" cy="130" r="50" fill="#a1887f"/>
+  <path d="M270 130 Q300 170 330 130" stroke="#5d4037" stroke-width="5" fill="none"/>
+  <text x="300" y="280" font-family="Arial" font-size="36" text-anchor="middle" fill="#333">冬季茶话会</text>
+</svg>

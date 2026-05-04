@@ -1,36 +1,49 @@
-import { Component, ChangeDetectionStrategy, effect, signal, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './components/shared/header/header.component';
-import { ModalComponent } from './components/shared/modal/modal.component';
+// 微信小程序应用根组件
+// 为wx对象添加类型声明
+declare global {
+  interface Window {
+    wx?: any;
+  }
+}
+
+declare const wx: any;
+
 import { SettingsService } from './services/settings.service';
 import { HealthService } from './services/health.service';
 
-@Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, RouterOutlet, HeaderComponent, ModalComponent],
-})
-export class AppComponent implements OnInit {
-  settingsService = inject(SettingsService);
-  healthService = inject(HealthService);
+// 移除Angular依赖，转换为微信小程序兼容格式
+export class AppComponent {
+  private settingsService: SettingsService;
+  private healthService: HealthService;
   
-  showHealthReminder = signal(false);
+  private showHealthReminder: boolean = false;
 
   constructor() {
-    effect(() => {
-      const darkMode = this.settingsService.darkMode();
-      const fontSize = this.settingsService.fontSize();
-      
-      document.documentElement.classList.toggle('dark', darkMode);
-      
-      document.body.classList.remove('font-size-default', 'font-size-large', 'font-size-extra-large');
-      document.body.classList.add(`font-size-${fontSize}`);
-    });
+    this.settingsService = new SettingsService();
+    this.healthService = new HealthService();
+    
+    // 初始化设置
+    this.initSettings();
   }
 
-  ngOnInit() {
+  // 初始化设置
+  private initSettings() {
+    const darkMode = this.settingsService.darkMode;
+    const fontSize = this.settingsService.fontSize;
+    
+    // 微信小程序中使用wx.setNavigationBarColor等方法设置主题
+    if (darkMode) {
+      wx.setNavigationBarColor({
+        frontColor: '#ffffff',
+        backgroundColor: '#1a1a1a'
+      });
+    }
+    
+    // 字体大小在页面样式中处理
+  }
+
+  // 生命周期方法，对应微信小程序的onLoad
+  onLoad() {
     this.checkHealthRecordTime();
   }
   
@@ -40,16 +53,33 @@ export class AppComponent implements OnInit {
       const oneDay = 24 * 60 * 60 * 1000;
       const now = Date.now();
       if (now - lastRecordTime > oneDay) {
-        this.showHealthReminder.set(true);
+        this.showHealthReminder = true;
+        this.showReminderModal();
       }
     } else {
-        // If there are no records, perhaps remind them after first day of use.
-        // For this demo, we can prompt if no records exist at all on startup.
-        this.showHealthReminder.set(true);
+      // 如果没有记录，显示提醒
+      this.showHealthReminder = true;
+      this.showReminderModal();
     }
   }
 
+  // 显示提醒模态框
+  private showReminderModal() {
+    wx.showModal({
+      title: '健康记录提醒',
+      content: '您已经超过一天没有记录健康数据了，建议及时记录。',
+      success: (res) => {
+        if (res.confirm) {
+          // 跳转到健康页面
+          wx.navigateTo({
+            url: '/pages/health/health'
+          });
+        }
+      }
+    });
+  }
+
   closeModal() {
-    this.showHealthReminder.set(false);
+    this.showHealthReminder = false;
   }
 }

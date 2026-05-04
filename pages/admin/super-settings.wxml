@@ -1,0 +1,74 @@
+<view class="container {{darkModeClass}}">
+  <view class="page-header">
+    <text class="page-title {{fontSizeClass}}">超级管理员设置</text>
+  </view>
+
+  <!-- 超级管理员信息 -->
+  <view class="admin-info-section">
+    <view class="info-item">
+      <text class="info-label {{fontSizeClass}}">账号</text>
+      <text class="info-value {{fontSizeClass}}">{{currentAdmin.username}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label {{fontSizeClass}}">昵称</text>
+      <text class="info-value {{fontSizeClass}}">{{currentAdmin.nickname}}</text>
+    </view>
+    <view class="info-item">
+      <text class="info-label {{fontSizeClass}}">联系方式</text>
+      <text class="info-value {{fontSizeClass}}">{{superAdminContact || '未设置'}}</text>
+    </view>
+  </view>
+
+  <!-- 密码更改表单 -->
+  <view class="form-section">
+    <view class="section-title {{fontSizeClass}}">密码更改</view>
+    <view class="form-item">
+      <text class="form-label {{fontSizeClass}}">当前密码</text>
+      <input class="form-input" type="password" placeholder="请输入当前密码" 
+             value="{{passwordForm.currentPassword}}" 
+             data-field="currentPassword" 
+             bindinput="handlePasswordInput"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label {{fontSizeClass}}">新密码</text>
+      <input class="form-input" type="password" placeholder="请输入新密码（至少6位，包含数字和字母）" 
+             value="{{passwordForm.newPassword}}" 
+             data-field="newPassword" 
+             bindinput="handlePasswordInput"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label {{fontSizeClass}}">确认新密码</text>
+      <input class="form-input" type="password" placeholder="请确认新密码" 
+             value="{{passwordForm.confirmPassword}}" 
+             data-field="confirmPassword" 
+             bindinput="handlePasswordInput"/>
+    </view>
+    <button class="submit-btn" bindtap="changePassword">确认更改密码</button>
+  </view>
+
+  <!-- 联系方式更改表单 -->
+  <view class="form-section">
+    <view class="section-title {{fontSizeClass}}">联系方式更改</view>
+    <view class="form-item">
+      <text class="form-label {{fontSizeClass}}">新联系方式</text>
+      <input class="form-input" type="number" placeholder="请输入新的联系方式" 
+             value="{{contactForm.newContact}}" 
+             data-field="newContact" 
+             bindinput="handleContactInput"/>
+    </view>
+    <button class="submit-btn" bindtap="changeContact">确认更改联系方式</button>
+  </view>
+
+  <!-- 密码遗忘验证问题设置 -->
+  <view class="form-section">
+    <view class="section-title {{fontSizeClass}}">密码遗忘验证</view>
+    <view class="form-item">
+      <text class="form-label {{fontSizeClass}}">验证问题：您的小学是？</text>
+      <input class="form-input" type="text" placeholder="请输入验证答案" 
+             value="{{verificationAnswer}}" 
+             data-field="answer" 
+             bindinput="handleVerificationInput"/>
+    </view>
+    <button class="submit-btn" bindtap="saveVerificationAnswer">保存验证答案</button>
+  </view>
+</view>

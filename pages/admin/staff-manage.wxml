@@ -1,0 +1,117 @@
+<view class="container {{darkModeClass}}">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="header-left">
+      <text class="page-title {{fontSizeClass}}">社区服务人员管理</text>
+    </view>
+    <view class="header-right">
+      <button class="add-btn" bindtap="showAddStaffForm">添加服务人员</button>
+    </view>
+  </view>
+
+  <!-- 服务人员列表 -->
+  <view class="staff-list">
+    <view class="section-title {{fontSizeClass}}">服务人员列表</view>
+    
+    <view wx:if="{{staffList.length === 0}}" class="empty-state">
+      <text class="empty-text {{fontSizeClass}}">暂无服务人员</text>
+    </view>
+    
+    <view wx:else class="staff-grid">
+      <view wx:for="{{staffList}}" wx:key="{{item.id}}" class="staff-card">
+        <view class="staff-avatar">{{item.avatar || '👤'}}</view>
+        <view class="staff-info">
+          <text class="staff-name {{fontSizeClass}}">{{item.name}}</text>
+          <text class="staff-role {{fontSizeClass}}">{{item.role}}</text>
+          <text class="staff-phone {{fontSizeClass}}">{{item.phone}}</text>
+        </view>
+        <view class="staff-actions">
+          <button class="edit-btn" bindtap="editStaff" data-id="{{item.id}}">编辑</button>
+          <button class="delete-btn" bindtap="showDeleteConfirm" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加/编辑服务人员表单 -->
+  <view wx:if="{{showAddForm || showEditForm}}" class="form-overlay" catchtap="hideForm"></view>
+  <view wx:if="{{showAddForm || showEditForm}}" class="form-container" catchtap="stopPropagation">
+    <view class="form-header">
+      <text class="form-title {{fontSizeClass}}">{{showAddForm ? '添加服务人员' : '编辑服务人员'}}</text>
+      <text class="close-btn" bindtap="hideForm">×</text>
+    </view>
+    <view class="form-content">
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">姓名</text>
+        <input 
+          class="form-input {{fontSizeClass}}" 
+          placeholder="请输入服务人员姓名" 
+          value="{{formData.name}}" 
+          bindinput="handleInput" 
+          data-field="name"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">角色</text>
+        <input 
+          class="form-input {{fontSizeClass}}" 
+          placeholder="请输入服务人员角色（如：医生、护士、志愿者）" 
+          value="{{formData.role}}" 
+          bindinput="handleInput" 
+          data-field="role"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">联系电话</text>
+        <input 
+          class="form-input {{fontSizeClass}}" 
+          placeholder="请输入联系电话" 
+          value="{{formData.phone}}" 
+          bindinput="handleInput" 
+          data-field="phone"
+          type="number"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">头像（emoji）</text>
+        <input 
+          class="form-input {{fontSizeClass}}" 
+          placeholder="请输入头像emoji（如：👨‍⚕️、👩‍⚕️）" 
+          value="{{formData.avatar}}" 
+          bindinput="handleInput" 
+          data-field="avatar"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label {{fontSizeClass}}">描述</text>
+        <textarea 
+          class="form-textarea {{fontSizeClass}}" 
+          placeholder="请输入服务人员描述（如：提供的服务内容等）" 
+          value="{{formData.description}}" 
+          bindinput="handleInput" 
+          data-field="description"
+          style="height: 150rpx;"
+        />
+      </view>
+    </view>
+    <view class="form-actions">
+      <button class="cancel-btn" bindtap="hideForm">取消</button>
+      <button class="confirm-btn" bindtap="saveStaff">{{showAddForm ? '添加' : '保存'}}</button>
+    </view>
+  </view>
+
+  <!-- 删除确认模态框 -->
+  <view wx:if="{{showDeleteConfirm}}" class="modal-overlay" catchtap="hideDeleteConfirm"></view>
+  <view wx:if="{{showDeleteConfirm}}" class="modal-container" catchtap="stopPropagation">
+    <view class="modal-header">
+      <text class="modal-title {{fontSizeClass}}">确认删除</text>
+    </view>
+    <view class="modal-content">
+      <text class="modal-text {{fontSizeClass}}">确定要删除该服务人员吗？</text>
+    </view>
+    <view class="modal-actions">
+      <button class="modal-cancel" bindtap="hideDeleteConfirm">取消</button>
+      <button class="modal-confirm" bindtap="deleteStaff">删除</button>
+    </view>
+  </view>
+</view>
